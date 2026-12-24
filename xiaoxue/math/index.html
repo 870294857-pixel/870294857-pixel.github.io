@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>初中数学全量核心公式可视化图谱（七至九年级 · 77条完整版）</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <style>
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .katex { font-size: 1.05em; }
+    .formula-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: thin;
+    }
+    .nav-btn.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .subtab-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+    .filter-pill.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+    .filter-pill-amber.active {
+      background-color: #d97706;
+      color: #ffffff;
+      border-color: #d97706;
+    }
+    canvas {
+      touch-action: manipulation;
+    }
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 顶部导航栏 -->
+  <header class="bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-xl font-bold shrink-0">
+            ∑
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight">初中数学全量核心公式可视化图谱</h1>
+            <p class="text-xs text-blue-200">七至九年级 · 77条公式全覆盖（含20条中考压轴二级结论）· 交互式动态实验室</p>
+          </div>
+        </div>
+        <nav id="mainNav" class="flex flex-wrap gap-1.5" aria-label="主功能切换">
+          <button type="button" data-view="library" class="nav-btn active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 transition">
+            公式库 (77)
+          </button>
+          <button type="button" data-view="algebra" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 transition">
+            代数实验室
+          </button>
+          <button type="button" data-view="function" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 transition">
+            函数与铅垂法
+          </button>
+          <button type="button" data-view="geometry" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 transition">
+            几何与内切圆
+          </button>
+          <button type="button" data-view="stats" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 transition">
+            统计与概率
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1">
+
+    <!-- ==================== 视图 1：全量公式库 ==================== -->
+    <section id="view-library" class="space-y-5">
+      <!-- 特殊角速查折叠栏 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <button type="button" id="toggleTrigTableBtn" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-slate-50 transition">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-xs font-bold">高频速查</span>
+            <span class="font-semibold text-slate-800 text-sm sm:text-base">30° / 45° / 60° 特殊角三角函数值表（点击数值看记忆口诀）</span>
+          </div>
+          <span id="trigTableArrow" class="text-slate-400 text-sm font-medium">展开 ▼</span>
+        </button>
+        <div id="trigTablePanel" class="hidden border-t border-slate-100 p-4 bg-slate-50/70">
+          <div class="overflow-x-auto">
+            <table class="w-full text-center border-collapse text-sm bg-white rounded-xl overflow-hidden border border-slate-200">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700">
+                  <th class="py-2.5 px-3 border-b border-slate-200">三角函数</th>
+                  <th class="py-2.5 px-3 border-b border-slate-200">30°</th>
+                  <th class="py-2.5 px-3 border-b border-slate-200">45°</th>
+                  <th class="py-2.5 px-3 border-b border-slate-200">60°</th>
+                </tr>
+              </thead>
+              <tbody id="trigTableBody" class="divide-y divide-slate-100">
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-slate-700">sin α</td>
+                  <td class="p-1.5"><button type="button" data-trig="sin30" class="trig-cell w-full py-1.5 rounded-lg hover:bg-blue-50 font-medium text-blue-700 transition">1/2</button></td>
+                  <td class="p-1.5"><button type="button" data-trig="sin45" class="trig-cell w-full py-1.5 rounded-lg hover:bg-blue-50 font-medium text-blue-700 transition">√2/2</button></td>
+                  <td class="p-1.5"><button type="button" data-trig="sin60" class="trig-cell w-full py-1.5 rounded-lg hover:bg-blue-50 font-medium text-blue-700 transition">√3/2</button></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-slate-700">cos α</td>
+                  <td class="p-1.5"><button type="button" data-trig="cos30" class="trig-cell w-full py-1.5 rounded-lg hover:bg-blue-50 font-medium text-blue-700 transition">√3/2</button></td>
+                  <td class="p-1.5"><button type="button" data-trig="cos45" class="trig-cell w-full py-1.5 rounded-lg hover:bg-blue-50 font-medium text-blue-700 transition">√2/2</button></td>
+                  <td class="p-1.5"><button type="button" data-trig="cos60" class="trig-cell w-full py-1.5 rounded-lg hover:bg-blue-50 font-medium text-blue-700 transition">1/2</button></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-slate-700">tan α</td>
+                  <td class="p-1.5"><button type="button" data-trig="tan30" class="trig-cell w-full py-1.5 rounded-lg hover:bg-blue-50 font-medium text-blue-700 transition">√3/3</button></td>
+                  <td class="p-1.5"><button type="button" data-trig="tan45" class="trig-cell w-full py-1.5 rounded-lg hover:bg-blue-50 font-medium text-blue-700 transition">1</button></td>
+                  <td class="p-1.5"><button type="button" data-trig="tan60" class="trig-cell w-full py-1.5 rounded-lg hover:bg-blue-50 font-medium text-blue-700 transition">√3</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="trigHintBox" class="mt-3 px-4 py-2.5 rounded-xl bg-blue-50 border border-blue-100 text-xs sm:text-sm text-blue-900">
+            口诀提示：sin 分子依次是 √1, √2, √3，分母全为 2；cos 与 sin 顺序正好相反；tan = sin / cos。点击上方任意数值查看几何推导。
+          </div>
+        </div>
+      </div>
+
+      <!-- 四重筛选面板 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5" id="catFilters">
+            <span class="text-xs font-semibold text-slate-500 mr-1">模块：</span>
+            <button type="button" data-cat="全部" class="filter-pill active px-3 py-1 rounded-full border border-slate-200 text-xs font-medium transition">全部</button>
+            <button type="button" data-cat="数与代数" class="filter-pill px-3 py-1 rounded-full border border-slate-200 text-xs font-medium transition">数与代数</button>
+            <button type="button" data-cat="函数与坐标" class="filter-pill px-3 py-1 rounded-full border border-slate-200 text-xs font-medium transition">函数与坐标</button>
+            <button type="button" data-cat="几何与圆" class="filter-pill px-3 py-1 rounded-full border border-slate-200 text-xs font-medium transition">几何与圆</button>
+            <button type="button" data-cat="统计与概率" class="filter-pill px-3 py-1 rounded-full border border-slate-200 text-xs font-medium transition">统计与概率</button>
+          </div>
+          <div class="relative w-full lg:w-72">
+            <input type="text" id="formulaSearch" placeholder="搜索公式名、关键词（如 铅垂、内切圆）..."
+              class="w-full pl-3.5 pr-9 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500">
+            <button type="button" id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs px-1.5 py-0.5">✕</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-1.5" id="gradeFilters">
+            <span class="text-xs font-semibold text-slate-500 mr-1">年级：</span>
+            <button type="button" data-grade="全部" class="filter-pill active px-2.5 py-1 rounded-full border border-slate-200 text-xs font-medium transition">全部年级</button>
+            <button type="button" data-grade="七年级" class="filter-pill px-2.5 py-1 rounded-full border border-slate-200 text-xs font-medium transition">七年级</button>
+            <button type="button" data-grade="八年级" class="filter-pill px-2.5 py-1 rounded-full border border-slate-200 text-xs font-medium transition">八年级</button>
+            <button type="button" data-grade="九年级" class="filter-pill px-2.5 py-1 rounded-full border border-slate-200 text-xs font-medium transition">九年级</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5" id="tierFilters">
+            <span class="text-xs font-semibold text-slate-500 mr-1">考纲层级：</span>
+            <button type="button" data-tier="全部" class="filter-pill active px-2.5 py-1 rounded-full border border-slate-200 text-xs font-medium transition">全部层级</button>
+            <button type="button" data-tier="基础必考" class="filter-pill px-2.5 py-1 rounded-full border border-slate-200 text-xs font-medium transition">课本基础必考</button>
+            <button type="button" data-tier="压轴二级结论" class="filter-pill filter-pill-amber px-2.5 py-1 rounded-full border border-amber-200 text-amber-800 bg-amber-50/50 text-xs font-medium transition">★ 中考压轴二级结论</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="formulaCountText">当前显示 77 / 77 条公式</span>
+            <span id="masteredCountBadge" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold">已掌握 0 / 77</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="toggleHideMasteredBtn" class="px-3 py-1 rounded-full border border-emerald-300 bg-white text-emerald-700 hover:bg-emerald-50 font-semibold transition">
+              隐藏已掌握
+            </button>
+            <button type="button" id="clearMasteredBtn" class="hidden text-slate-500 hover:text-rose-600 hover:underline font-medium">
+              全部标为未掌握
+            </button>
+            <button type="button" id="resetFiltersBtn" class="text-blue-600 hover:underline font-medium">重置筛选</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 公式卡片容器 -->
+      <div id="formulaGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== 视图 2：代数实验室 ==================== -->
+    <section id="view-algebra" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 面积拆分与拼补 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base sm:text-lg font-bold text-slate-800">乘法公式几何面积可视化</h2>
+            <div class="flex gap-1" id="algModeBtns">
+              <button type="button" data-mode="sumSq" class="subtab-btn active px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 transition">(a+b)²</button>
+              <button type="button" data-mode="diffSq" class="subtab-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 transition">(a-b)²</button>
+              <button type="button" data-mode="sqDiff" class="subtab-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 transition">a²-b² 拼补</button>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 flex justify-center">
+            <canvas id="algebraCanvas" width="420" height="320" class="max-w-full h-auto"></canvas>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <label class="flex flex-col gap-1">
+              <span class="flex justify-between text-xs font-medium text-slate-600">边长 a <strong id="algAVal" class="text-blue-600">6</strong></span>
+              <input type="range" id="algASlider" min="3" max="9" step="0.5" value="6" class="accent-blue-600">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="flex justify-between text-xs font-medium text-slate-600">边长 b <strong id="algBVal" class="text-emerald-600">2.5</strong></span>
+              <input type="range" id="algBSlider" min="1" max="5" step="0.5" value="2.5" class="accent-emerald-600">
+            </label>
+          </div>
+
+          <div id="algMorphWrap" class="hidden">
+            <label class="flex flex-col gap-1">
+              <span class="flex justify-between text-xs font-medium text-amber-700">剪切拼补进度（拖动观察重组为长方形） <strong id="algMorphVal">0%</strong></span>
+              <input type="range" id="algMorphSlider" min="0" max="100" step="1" value="0" class="accent-amber-600">
+            </label>
+          </div>
+
+          <div id="algReadout" class="p-3.5 rounded-xl bg-blue-50 border border-blue-100 text-sm text-slate-800 leading-relaxed"></div>
+        </div>
+
+        <!-- 一元二次方程实时求解器 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-800">一元二次方程实时求解与韦达验算</h2>
+            <p class="text-xs text-slate-500 mt-0.5">输入系数 a, b, c（自动拦截 a=0 与 -0 符号），逐步展示判别式 Δ 与求根公式</p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <label class="flex flex-col gap-1 text-xs font-medium text-slate-600">
+              二次项系数 a
+              <input type="number" id="quadA" value="1" step="0.5" class="px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:border-blue-500">
+            </label>
+            <label class="flex flex-col gap-1 text-xs font-medium text-slate-600">
+              一次项系数 b
+              <input type="number" id="quadB" value="-5" step="0.5" class="px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:border-blue-500">
+            </label>
+            <label class="flex flex-col gap-1 text-xs font-medium text-slate-600">
+              常数项 c
+              <input type="number" id="quadC" value="6" step="0.5" class="px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:border-blue-500">
+            </label>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-qpreset="1,-5,6" class="qpreset-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium text-slate-700 transition">Δ&gt;0 两不等实根</button>
+            <button type="button" data-qpreset="1,-4,4" class="qpreset-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium text-slate-700 transition">Δ=0 两相等实根</button>
+            <button type="button" data-qpreset="1,2,5" class="qpreset-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium text-slate-700 transition">Δ&lt;0 无实根</button>
+            <button type="button" data-qpreset="2,-3,-2" class="qpreset-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium text-slate-700 transition">分数根 2x²-3x-2=0</button>
+          </div>
+
+          <div id="quadResult" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm space-y-2 leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 3：函数与铅垂法 ==================== -->
+    <section id="view-function" class="hidden space-y-5">
+      <div class="flex flex-wrap gap-2" id="funcSubTabs">
+        <button type="button" data-ftab="lead" class="subtab-btn active px-4 py-2 rounded-xl text-sm font-medium bg-white border border-slate-200 shadow-sm transition">
+          ★ 二次函数铅垂法面积（压轴）
+        </button>
+        <button type="button" data-ftab="shift" class="subtab-btn px-4 py-2 rounded-xl text-sm font-medium bg-white border border-slate-200 shadow-sm transition">
+          二次函数平移与解析式
+        </button>
+        <button type="button" data-ftab="inverse" class="subtab-btn px-4 py-2 rounded-xl text-sm font-medium bg-white border border-slate-200 shadow-sm transition">
+          反比例函数 |k| 面积
+        </button>
+      </div>
+
+      <!-- 3.1 铅垂法 -->
+      <div id="ftab-lead" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 bg-slate-50 rounded-xl border border-slate-200 p-3 flex justify-center">
+            <canvas id="leadCanvas" width="520" height="380" class="max-w-full h-auto"></canvas>
+          </div>
+          <div class="lg:col-span-5 space-y-4">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">★ 中考压轴核心模型</span>
+              <h2 class="text-lg font-bold text-slate-800 mt-1">铅垂法求斜三角形最大面积</h2>
+              <p class="text-xs text-slate-500 mt-1">
+                抛物线 y = -x² + 2x + 3 交 x 轴于 B(3, 0)，交 y 轴于 C(0, 3)，直线 BC：y = -x + 3。动点 P 在第一象限抛物线上运动，过 P 作铅垂线交 BC 于 Q。
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <label class="flex flex-col gap-1">
+                <span class="flex justify-between text-xs font-semibold text-slate-700">
+                  动点 P 横坐标 x（0 &lt; x &lt; 3）
+                  <strong id="leadXVal" class="text-blue-600 text-sm">1.00</strong>
+                </span>
+                <input type="range" id="leadXSlider" min="0.1" max="2.9" step="0.05" value="1.0" class="accent-blue-600">
+              </label>
+              <button type="button" id="leadMaxBtn" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+                一键定位面积最大值（x = 1.50）
+              </button>
+            </div>
+
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between items-center py-1.5 border-b border-slate-100">
+                <span class="text-slate-500">动点坐标 P</span>
+                <span id="leadPCoord" class="font-mono font-semibold text-blue-700"></span>
+              </div>
+              <div class="flex justify-between items-center py-1.5 border-b border-slate-100">
+                <span class="text-slate-500">垂足坐标 Q（在 BC 上）</span>
+                <span id="leadQCoord" class="font-mono font-semibold text-emerald-700"></span>
+              </div>
+              <div class="flex justify-between items-center py-1.5 border-b border-slate-100">
+                <span class="text-slate-500">铅垂高 PQ = yP - yQ</span>
+                <span id="leadPQVal" class="font-mono font-bold text-rose-600"></span>
+              </div>
+              <div class="flex justify-between items-center py-1.5 border-b border-slate-100">
+                <span class="text-slate-500">水平宽 OB（定值）</span>
+                <span class="font-mono font-semibold text-slate-800">3.00</span>
+              </div>
+              <div class="p-3 rounded-xl bg-blue-50 border border-blue-100">
+                <div class="flex justify-between items-center mb-1.5">
+                  <span class="text-xs font-semibold text-blue-900">S△PBC = 1/2 × 水平宽 × 铅垂高</span>
+                  <span id="leadAreaVal" class="text-base font-bold text-blue-700"></span>
+                </div>
+                <div class="w-full h-2.5 bg-blue-200/70 rounded-full overflow-hidden">
+                  <div id="leadAreaBar" class="h-full bg-blue-600 rounded-full transition-all duration-150" style="width: 50%"></div>
+                </div>
+                <div class="flex justify-between text-[11px] text-blue-700/80 mt-1">
+                  <span>0</span>
+                  <span>最大值 Smax = 3.375（当 x = 1.5）</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.2 二次函数平移 -->
+      <div id="ftab-shift" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 bg-slate-50 rounded-xl border border-slate-200 p-3 flex justify-center">
+            <canvas id="shiftCanvas" width="520" height="380" class="max-w-full h-auto"></canvas>
+          </div>
+          <div class="lg:col-span-5 space-y-4">
+            <div>
+              <h2 class="text-lg font-bold text-slate-800">二次函数顶点式与图像平移</h2>
+              <p class="text-xs text-slate-500 mt-1">虚线为基准抛物线 y = ax²，实线为平移后的 y = a(x - h)² + k（口诀：左加右减、上加下减）</p>
+            </div>
+            <div class="space-y-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <label class="flex flex-col gap-1">
+                <span class="flex justify-between text-xs font-medium text-slate-700">开口系数 a（a ≠ 0） <strong id="shiftAVal" class="text-blue-600">1</strong></span>
+                <input type="range" id="shiftASlider" min="-2" max="2" step="0.5" value="1" class="accent-blue-600">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="flex justify-between text-xs font-medium text-slate-700">水平平移 h（正右负左） <strong id="shiftHVal" class="text-emerald-600">2</strong></span>
+                <input type="range" id="shiftHSlider" min="-4" max="4" step="0.5" value="2" class="accent-emerald-600">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="flex justify-between text-xs font-medium text-slate-700">竖直平移 k（正上负下） <strong id="shiftKVal" class="text-rose-600">-1</strong></span>
+                <input type="range" id="shiftKSlider" min="-4" max="4" step="0.5" value="-1" class="accent-rose-600">
+              </label>
+            </div>
+            <div id="shiftReadout" class="p-4 rounded-xl bg-blue-50 border border-blue-100 text-sm space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.3 反比例函数 -->
+      <div id="ftab-inverse" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 bg-slate-50 rounded-xl border border-slate-200 p-3 flex justify-center">
+            <canvas id="invCanvas" width="520" height="380" class="max-w-full h-auto"></canvas>
+          </div>
+          <div class="lg:col-span-5 space-y-4">
+            <div>
+              <h2 class="text-lg font-bold text-slate-800">反比例函数 k 的几何意义</h2>
+              <p class="text-xs text-slate-500 mt-1">双曲线 y = k/x 上任一点 P 向两坐标轴作垂线，围成矩形面积恒等于 |k|，直角三角形面积恒等于 |k|/2。</p>
+            </div>
+            <div class="space-y-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <label class="flex flex-col gap-1">
+                <span class="flex justify-between text-xs font-medium text-slate-700">比例系数 k（k ≠ 0） <strong id="invKVal" class="text-blue-600">6</strong></span>
+                <input type="range" id="invKSlider" min="-8" max="8" step="1" value="6" class="accent-blue-600">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="flex justify-between text-xs font-medium text-slate-700">动点 P 横坐标 x <strong id="invXVal" class="text-emerald-600">2.0</strong></span>
+                <input type="range" id="invXSlider" min="0.8" max="5.5" step="0.1" value="2.0" class="accent-emerald-600">
+              </label>
+            </div>
+            <div id="invReadout" class="p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-sm space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 4：几何与内切圆 ==================== -->
+    <section id="view-geometry" class="hidden space-y-5">
+      <div class="flex flex-wrap gap-2" id="geoSubTabs">
+        <button type="button" data-gtab="incircle" class="subtab-btn active px-4 py-2 rounded-xl text-sm font-medium bg-white border border-slate-200 shadow-sm transition">
+          ★ 直角三角形内切圆推导
+        </button>
+        <button type="button" data-gtab="circleAngle" class="subtab-btn px-4 py-2 rounded-xl text-sm font-medium bg-white border border-slate-200 shadow-sm transition">
+          圆周角与圆心角
+        </button>
+        <button type="button" data-gtab="pythag" class="subtab-btn px-4 py-2 rounded-xl text-sm font-medium bg-white border border-slate-200 shadow-sm transition">
+          勾股定理与三角函数
+        </button>
+        <button type="button" data-gtab="polygon" class="subtab-btn px-4 py-2 rounded-xl text-sm font-medium bg-white border border-slate-200 shadow-sm transition">
+          多边形内角和与对角线
+        </button>
+      </div>
+
+      <!-- 4.1 内切圆 -->
+      <div id="gtab-incircle" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 bg-slate-50 rounded-xl border border-slate-200 p-3 flex justify-center">
+            <canvas id="incircleCanvas" width="520" height="380" class="max-w-full h-auto"></canvas>
+          </div>
+          <div class="lg:col-span-5 space-y-4">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">★ 切线长定理 + 面积法双验证</span>
+              <h2 class="text-lg font-bold text-slate-800 mt-1">直角三角形内切圆半径推导</h2>
+              <p class="text-xs text-slate-500 mt-1">
+                蓝、绿、橙三色分别标记三组等长切线。直角顶点处围出边长为 r 的正方形，因此 a + b = c + 2r，直接推得 r = (a + b - c) / 2。
+              </p>
+            </div>
+            <div class="space-y-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <label class="flex flex-col gap-1">
+                <span class="flex justify-between text-xs font-medium text-slate-700">直角边 a（竖直） <strong id="incAVal" class="text-blue-600">6</strong></span>
+                <input type="range" id="incASlider" min="3" max="12" step="1" value="6" class="accent-blue-600">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="flex justify-between text-xs font-medium text-slate-700">直角边 b（水平） <strong id="incBVal" class="text-emerald-600">8</strong></span>
+                <input type="range" id="incBSlider" min="3" max="14" step="1" value="8" class="accent-emerald-600">
+              </label>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <button type="button" data-incpreset="3,4" class="incpreset-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-medium">3-4-5 (r=1)</button>
+                <button type="button" data-incpreset="6,8" class="incpreset-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-medium">6-8-10 (r=2)</button>
+                <button type="button" data-incpreset="5,12" class="incpreset-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-medium">5-12-13 (r=2)</button>
+              </div>
+            </div>
+            <div id="incircleReadout" class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4.2 圆周角 -->
+      <div id="gtab-circleAngle" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 bg-slate-50 rounded-xl border border-slate-200 p-3 flex justify-center">
+            <canvas id="circleAngleCanvas" width="520" height="380" class="max-w-full h-auto"></canvas>
+          </div>
+          <div class="lg:col-span-5 space-y-4">
+            <div>
+              <h2 class="text-lg font-bold text-slate-800">圆周角定理与优弧/劣弧切换</h2>
+              <p class="text-xs text-slate-500 mt-1">拖动动点 P 绕圆周旋转：在优弧上时 ∠APB = ½∠AOB；进入劣弧时自动切换为互补角 180° - ½∠AOB（圆内接四边形对角互补）。</p>
+            </div>
+            <div class="space-y-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <label class="flex flex-col gap-1">
+                <span class="flex justify-between text-xs font-medium text-slate-700">圆心角 ∠AOB <strong id="caCentralVal" class="text-blue-600">100°</strong></span>
+                <input type="range" id="caCentralSlider" min="40" max="170" step="2" value="100" class="accent-blue-600">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="flex justify-between text-xs font-medium text-slate-700">动点 P 位置角 <strong id="caPosVal" class="text-rose-600">90°</strong></span>
+                <input type="range" id="caPosSlider" min="0" max="358" step="2" value="90" class="accent-rose-600">
+              </label>
+            </div>
+            <div id="caReadout" class="p-4 rounded-xl bg-blue-50 border border-blue-100 text-sm space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4.3 勾股与三角 -->
+      <div id="gtab-pythag" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 bg-slate-50 rounded-xl border border-slate-200 p-3 flex justify-center">
+            <canvas id="pythagCanvas" width="520" height="380" class="max-w-full h-auto"></canvas>
+          </div>
+          <div class="lg:col-span-5 space-y-4">
+            <div>
+              <h2 class="text-lg font-bold text-slate-800">勾股定理面积与锐角三角函数</h2>
+              <p class="text-xs text-slate-500 mt-1">三边向外作正方形直观验证 a² + b² = c²，并实时计算 sin A, cos A, tan A 与斜边高 h = ab/c。</p>
+            </div>
+            <div class="space-y-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <label class="flex flex-col gap-1">
+                <span class="flex justify-between text-xs font-medium text-slate-700">对边 a <strong id="pyAVal" class="text-blue-600">3</strong></span>
+                <input type="range" id="pyASlider" min="1" max="8" step="0.5" value="3" class="accent-blue-600">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="flex justify-between text-xs font-medium text-slate-700">邻边 b <strong id="pyBVal" class="text-emerald-600">4</strong></span>
+                <input type="range" id="pyBSlider" min="1" max="8" step="0.5" value="4" class="accent-emerald-600">
+              </label>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-pypreset="3,4" class="pypreset-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-medium">3-4-5</button>
+                <button type="button" data-pypreset="3,5.196" class="pypreset-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-medium">30° 特殊角</button>
+                <button type="button" data-pypreset="4,4" class="pypreset-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-medium">45° 等腰直角</button>
+                <button type="button" data-pypreset="5.196,3" class="pypreset-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-medium">60° 特殊角</button>
+              </div>
+            </div>
+            <div id="pyReadout" class="p-4 rounded-xl bg-indigo-50 border border-indigo-100 text-sm space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4.4 多边形 -->
+      <div id="gtab-polygon" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 bg-slate-50 rounded-xl border border-slate-200 p-3 flex justify-center">
+            <canvas id="polyCanvas" width="520" height="380" class="max-w-full h-auto"></canvas>
+          </div>
+          <div class="lg:col-span-5 space-y-4">
+            <div>
+              <h2 class="text-lg font-bold text-slate-800">多边形内角和分割与对角线</h2>
+              <p class="text-xs text-slate-500 mt-1">从 n 边形一个顶点出发可引 (n-3) 条对角线，分割为 (n-2) 个三角形，内角和 = (n-2)×180°，外角和恒为 360°。</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <label class="flex flex-col gap-1">
+                <span class="flex justify-between text-xs font-medium text-slate-700">边数 n（3 ≤ n ≤ 12） <strong id="polyNVal" class="text-blue-600">6 边形</strong></span>
+                <input type="range" id="polyNSlider" min="3" max="12" step="1" value="6" class="accent-blue-600">
+              </label>
+            </div>
+            <div id="polyReadout" class="p-4 rounded-xl bg-blue-50 border border-blue-100 text-sm space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 5：统计与概率 ==================== -->
+    <section id="view-stats" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 方差与波动可视化 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-800">方差与数据波动可视化</h2>
+              <p class="text-xs text-slate-500">初中方差严格除以 n：s² = 1/n · Σ(xᵢ - x̄)²</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" id="varStableBtn" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium hover:bg-emerald-100">稳定组</button>
+              <button type="button" id="varSpreadBtn" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-medium hover:bg-rose-100">波动组</button>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 flex justify-center">
+            <canvas id="varCanvas" width="440" height="250" class="max-w-full h-auto"></canvas>
+          </div>
+
+          <div class="grid grid-cols-5 gap-2" id="varSliders">
+            <label class="flex flex-col items-center text-xs text-slate-600">
+              x₁=<strong id="vx0">80</strong>
+              <input type="range" data-idx="0" min="50" max="100" value="80" class="var-input w-full accent-blue-600">
+            </label>
+            <label class="flex flex-col items-center text-xs text-slate-600">
+              x₂=<strong id="vx1">82</strong>
+              <input type="range" data-idx="1" min="50" max="100" value="82" class="var-input w-full accent-blue-600">
+            </label>
+            <label class="flex flex-col items-center text-xs text-slate-600">
+              x₃=<strong id="vx2">78</strong>
+              <input type="range" data-idx="2" min="50" max="100" value="78" class="var-input w-full accent-blue-600">
+            </label>
+            <label class="flex flex-col items-center text-xs text-slate-600">
+              x₄=<strong id="vx3">81</strong>
+              <input type="range" data-idx="3" min="50" max="100" value="81" class="var-input w-full accent-blue-600">
+            </label>
+            <label class="flex flex-col items-center text-xs text-slate-600">
+              x₅=<strong id="vx4">79</strong>
+              <input type="range" data-idx="4" min="50" max="100" value="79" class="var-input w-full accent-blue-600">
+            </label>
+          </div>
+
+          <div id="varReadout" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center"></div>
+        </div>
+
+        <!-- 频率估计概率模拟器 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-800">频率估计概率收敛模拟器</h2>
+              <p class="text-xs text-slate-500">大量重复试验下，事件频率稳定在理论概率附近</p>
+            </div>
+            <select id="probModeSelect" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium bg-white">
+              <option value="coin">抛硬币：正面朝上 (P = 0.500)</option>
+              <option value="dice">掷骰子：点数为 6 (P ≈ 0.167)</option>
+            </select>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 flex justify-center">
+            <canvas id="probCanvas" width="440" height="250" class="max-w-full h-auto"></canvas>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-trials="10" class="prob-run-btn px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">+10 次</button>
+            <button type="button" data-trials="100" class="prob-run-btn px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">+100 次</button>
+            <button type="button" data-trials="1000" class="prob-run-btn px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">+1000 次</button>
+            <button type="button" id="probResetBtn" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition ml-auto">重置试验</button>
+          </div>
+
+          <div id="probReadout" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm flex flex-wrap justify-between gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-xs text-slate-400 py-5 border-t border-slate-200/70">
+    初中数学全量核心公式可视化图谱 · 共收录 77 条（57 条课本基础 + 20 条中考高频与压轴二级结论）
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /* ==================== 1. 77条完整公式数据 ==================== */
+    const FORMULAS = [
+      // -------- 数与代数 (24条) --------
+      { id: 1, name: "绝对值定义与性质", cat: "数与代数", grade: "七年级", tier: "基础必考", latex: "|a| = \\begin{cases} a & (a > 0) \\\\ 0 & (a = 0) \\\\ -a & (a < 0) \\end{cases}", desc: "数轴上表示数 a 的点到原点的距离，恒有 |a| ≥ 0。", pitfall: "去绝对值前必须先判断内部整体的正负，切勿漏掉 a = 0 的情况。", example: "若 x < 2，则 |x - 2| = 2 - x。" },
+      { id: 2, name: "非负数性质", cat: "数与代数", grade: "七年级", tier: "基础必考", latex: "|a| \\ge 0,\\quad a^2 \\ge 0,\\quad \\sqrt{a} \\ge 0\\;(a\\ge 0)", desc: "初中三大非负数模型。若几个非负数之和为 0，则每一个非负数各自都为 0。", pitfall: "遇到绝对值、偶次方、算术平方根相加等于 0，直接列方程组分别令其为 0。", example: "若 |x-1| + (y+2)² = 0，则 x = 1, y = -2。" },
+      { id: 3, name: "科学记数法", cat: "数与代数", grade: "七年级", tier: "基础必考", latex: "a \\times 10^n \\quad (1 \\le |a| < 10,\\; n \\in \\mathbb{Z})", desc: "将极大或极小的数表示为 a × 10ⁿ 的标准形式。", pitfall: "注意 1 ≤ |a| < 10，且小数点向右移 n 位时指数为 -n（如 0.0025 = 2.5×10⁻³）。", example: "380000 = 3.8 × 10⁵。" },
+      { id: 4, name: "同底数幂的乘法", cat: "数与代数", grade: "七年级", tier: "基础必考", latex: "a^m \\cdot a^n = a^{m+n}", desc: "同底数幂相乘，底数不变，指数相加。", pitfall: "不要与合并同类项混淆：a² + a² = 2a²，而 a² · a² = a⁴。", example: "2³ × 2⁴ = 2⁷ = 128。" },
+      { id: 5, name: "同底数幂的除法", cat: "数与代数", grade: "七年级", tier: "基础必考", latex: "a^m \\div a^n = a^{m-n} \\quad (a \\neq 0)", desc: "同底数幂相除，底数不变，指数相减。", pitfall: "必须满足底数 a ≠ 0。", example: "x⁶ ÷ x² = x⁴。" },
+      { id: 6, name: "幂的乘方", cat: "数与代数", grade: "七年级", tier: "基础必考", latex: "(a^m)^n = a^{mn}", desc: "幂的乘方，底数不变，指数相乘。", pitfall: "注意区分 (a²)³ = a⁶ 与 a² · a³ = a⁵。", example: "(x³)² = x⁶。" },
+      { id: 7, name: "积的乘方", cat: "数与代数", grade: "七年级", tier: "基础必考", latex: "(ab)^n = a^n b^n", desc: "积的乘方等于把积的每一个因式分别乘方，再把所得的幂相乘。", pitfall: "系数也要乘方，尤其不要漏掉负号的乘方：(-2x)³ = -8x³。", example: "(-3ab²)² = 9a²b⁴。" },
+      { id: 8, name: "零指数幂与负整数指数幂", cat: "数与代数", grade: "八年级", tier: "基础必考", latex: "a^0 = 1,\\quad a^{-p} = \\frac{1}{a^p} \\quad (a \\neq 0)", desc: "任何不等于 0 的数的 0 次幂都等于 1；负整数指数幂等于正整数指数幂的倒数。", pitfall: "0⁰ 无意义！含参方程出现 (x-2)⁰ = 1 时必须隐含 x ≠ 2。", example: "(π - 3.14)⁰ + 2⁻² = 1 + 1/4 = 5/4。" },
+      { id: 9, name: "平方差公式", cat: "数与代数", grade: "七年级", tier: "基础必考", latex: "a^2 - b^2 = (a + b)(a - b)", desc: "两数和与两数差的积等于它们的平方差；逆用即为因式分解。", pitfall: "先找“相同项”和“相反项”，结果是 (相同项)² - (相反项)²。", example: "102 × 98 = (100+2)(100-2) = 10000 - 4 = 9996。" },
+      { id: 10, name: "完全平方公式", cat: "数与代数", grade: "七年级", tier: "基础必考", latex: "(a \\pm b)^2 = a^2 \\pm 2ab + b^2", desc: "两数和（或差）的平方等于平方和加（或减）积的 2 倍。", pitfall: "严禁漏掉中间项 ±2ab！常用变形：a² + b² = (a+b)² - 2ab。", example: "已知 a+b=5, ab=6，则 a²+b² = 25 - 12 = 13。" },
+      { id: 11, name: "十字相乘法", cat: "数与代数", grade: "八年级", tier: "基础必考", latex: "x^2 + (p+q)x + pq = (x+p)(x+q)", desc: "二次三项式因式分解与解一元二次方程最快的方法。", pitfall: "分解常数项 pq 时注意符号搭配，交叉相乘之和须等于一次项系数。", example: "x² - 5x + 6 = (x - 2)(x - 3)。" },
+      { id: 12, name: "分式基本性质与运算", cat: "数与代数", grade: "八年级", tier: "基础必考", latex: "\\frac{A}{B} = \\frac{A\\cdot M}{B\\cdot M}\\;(M\\neq 0),\\quad \\frac{a}{b}\\pm\\frac{c}{d}=\\frac{ad\\pm bc}{bd}", desc: "分式分子分母同乘或除以非零整式值不变；异分母加减先通分。", pitfall: "解分式方程必须检验最简公分母是否为 0，防止增根。", example: "1/x + 1/(x+1) = (2x+1)/[x(x+1)]。" },
+      { id: 13, name: "比例基本性质与合比/等比", cat: "数与代数", grade: "九年级", tier: "基础必考", latex: "\\frac{a}{b}=\\frac{c}{d} \\Rightarrow ad=bc,\\quad \\frac{a+c+\\dots+m}{b+d+\\dots+n}=\\frac{a}{b}\\;(b+d+\\dots+n\\neq 0)", desc: "交叉相乘积相等；等比性质在相似三角形周长比中极高频。", pitfall: "等比性质必须满足分母之和 b+d+…+n ≠ 0，否则需分类讨论（如和为 0 时比值为 -1）。", example: "若 a/b = c/d = 2/3，则 (a+c)/(b+d) = 2/3。" },
+      { id: 14, name: "二次根式双重非负与化简", cat: "数与代数", grade: "八年级", tier: "基础必考", latex: "(\\sqrt{a})^2 = a\\;(a\\ge 0),\\quad \\sqrt{a^2} = |a|", desc: "算术平方根具有双重非负性：被开方数 a ≥ 0 且 √a ≥ 0。", pitfall: "√(a²) 等于 |a| 而不是直接等于 a，当 a < 0 时等于 -a。", example: "√((-3)²) = |-3| = 3。" },
+      { id: 15, name: "二次根式乘除法则", cat: "数与代数", grade: "八年级", tier: "基础必考", latex: "\\sqrt{a}\\cdot\\sqrt{b}=\\sqrt{ab}\\;(a\\ge 0,b\\ge 0),\\quad \\frac{\\sqrt{a}}{\\sqrt{b}}=\\sqrt{\\frac{a}{b}}\\; (a\\ge 0,b>0)", desc: "用于化简最简二次根式及分母有理化。", pitfall: "分母不能含根号，注意 b > 0 不能等于 0。", example: "1/(√3 - √2) = √3 + √2。" },
+      { id: 16, name: "不等式基本性质", cat: "数与代数", grade: "七年级", tier: "基础必考", latex: "a > b,\\; c < 0 \\Rightarrow ac < bc,\\quad \\frac{a}{c} < \\frac{b}{c}", desc: "不等式两边同乘或同除一个负数，不等号方向必须改变。", pitfall: "系数含字母时需对字母正负性分类讨论，切勿直接除以未知字母。", example: "-2x > 6 ⇒ x < -3。" },
+      { id: 17, name: "一元二次方程判别式", cat: "数与代数", grade: "九年级", tier: "基础必考", latex: "\\Delta = b^2 - 4ac \\quad (ax^2+bx+c=0,\\; a\\neq 0)", desc: "Δ > 0 有两不等实根；Δ = 0 有两相等实根；Δ < 0 无实根。", pitfall: "题目说“有实数根”指 Δ ≥ 0，且若未说明是“一元二次方程”，需讨论 a = 0。", example: "x² - 2x + 1 = 0 中 Δ = 0，有两个相等实根 x₁ = x₂ = 1。" },
+      { id: 18, name: "一元二次方程求根公式", cat: "数与代数", grade: "九年级", tier: "基础必考", latex: "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\quad (a\\neq 0,\\; \\Delta\\ge 0)", desc: "通解任意一元二次方程的万能公式。", pitfall: "代入前必须先移项化为一般式 ax² + bx + c = 0，注意系数正负号。", example: "x² - 3x - 1 = 0 ⇒ x = (3 ± √13)/2。" },
+      { id: 19, name: "韦达定理（根与系数关系）", cat: "数与代数", grade: "九年级", tier: "基础必考", latex: "x_1 + x_2 = -\\frac{b}{a},\\quad x_1 x_2 = \\frac{c}{a} \\quad (\\Delta \\ge 0)", desc: "不解方程即可求对称式 x₁² + x₂²、1/x₁ + 1/x₂ 等的值。", pitfall: "隐含前提必须是 Δ = b² - 4ac ≥ 0，求参数范围后务必回代检验 Δ！", example: "x₁² + x₂² = (x₁+x₂)² - 2x₁x₂。" },
+      { id: 20, name: "增长率 / 降低率公式", cat: "数与代数", grade: "九年级", tier: "基础必考", latex: "a(1 \\pm x)^2 = b", desc: "连续两次增长（取+）或连续两次降价（取-）的标准方程模型。", pitfall: "解出两个根后必须舍去不合实际意义的根（如降价率 x 需满足 0 < x < 1）。", example: "原价 100 元连降两次至 81 元：100(1-x)² = 81 ⇒ x = 10%。" },
+      { id: 21, name: "等差数列求和（找规律）", cat: "数与代数", grade: "七年级", tier: "基础必考", latex: "1 + 2 + 3 + \\dots + n = \\frac{n(n+1)}{2}", desc: "选填图形规律题、握手问题、单循环赛场次计算的高频公式。", pitfall: "单循环赛 n 队共赛 n(n-1)/2 场，注意是 n-1 还是 n+1。", example: "10 人两两握手一次，共 10×9/2 = 45 次。" },
+      { id: 22, name: "分式裂项相消公式", cat: "数与代数", grade: "八年级", tier: "压轴二级结论", latex: "\\frac{1}{n(n+k)} = \\frac{1}{k}\\left(\\frac{1}{n} - \\frac{1}{n+k}\\right)", desc: "分式求和化简神技，使中间项正负抵消，仅剩首尾两项。", pitfall: "分母两数差为 k 时，括号外千万别忘乘系数 1/k。", example: "1/(1×2) + 1/(2×3) + … + 1/(9×10) = 1 - 1/10 = 9/10。" },
+      { id: 23, name: "立方和与立方差公式", cat: "数与代数", grade: "九年级", tier: "压轴二级结论", latex: "a^3 \\pm b^3 = (a \\pm b)(a^2 \\mp ab + b^2)", desc: "初高衔接及竞赛/自招因式分解高频公式。", pitfall: "第二个括号里是 ∓ab（无系数 2），且符号与前面括号相反。", example: "x³ - 8 = (x - 2)(x² + 2x + 4)。" },
+      { id: 24, name: "配方法恒等变形", cat: "数与代数", grade: "九年级", tier: "基础必考", latex: "ax^2 + bx + c = a\\left(x + \\frac{b}{2a}\\right)^2 + \\frac{4ac - b^2}{4a}", desc: "用于求二次代数式最值、证明代数式恒正/恒负及推导求根公式。", pitfall: "二次项系数 a ≠ 1 时，先提公因式 a，括号内加减一次项系数一半的平方。", example: "x² - 4x + 7 = (x-2)² + 3 ≥ 3，最小值为 3。" },
+
+      // -------- 函数与坐标 (16条) --------
+      { id: 25, name: "两点间距离公式", cat: "函数与坐标", grade: "八年级", tier: "基础必考", latex: "AB = \\sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2}", desc: "由勾股定理推导，计算平面直角坐标系中任意两点距离。", pitfall: "若两点在平行于坐标轴的直线上，直接用坐标差绝对值即可。", example: "A(1, 2) 与 B(4, 6) 的距离为 √(3²+4²) = 5。" },
+      { id: 26, name: "线段中点坐标公式", cat: "函数与坐标", grade: "八年级", tier: "基础必考", latex: "M\\left(\\frac{x_1+x_2}{2},\\; \\frac{y_1+y_2}{2}\\right)", desc: "求线段中点，或在平行四边形存在性中利用“对角线中点重合”列方程。", pitfall: "平行四边形对角线中点相同：xA + xC = xB + xD，极适合分类讨论。", example: "A(-2, 5) 与 B(4, -1) 的中点为 (1, 2)。" },
+      { id: 27, name: "点关于坐标轴及原点对称", cat: "函数与坐标", grade: "八年级", tier: "基础必考", latex: "(x,y) \\xrightarrow{x\\text{轴}} (x,-y),\\; \\xrightarrow{y\\text{轴}} (-x,y),\\; \\xrightarrow{\\text{原点}} (-x,-y)", desc: "口诀：关于谁对称谁不变，另一坐标变相反；关于原点全变相反。", pitfall: "关于直线 x = m 对称的点是 (2m - x, y)，常用于抛物线对称点。", example: "点 (2, -3) 关于 y 轴对称点为 (-2, -3)。" },
+      { id: 28, name: "一次函数解析式与性质", cat: "函数与坐标", grade: "八年级", tier: "基础必考", latex: "y = kx + b \\quad (k \\neq 0)", desc: "k > 0 时 y 随 x 增大而增大；k < 0 时减小；b 决定与 y 轴交点 (0, b)。", pitfall: "与 x 轴交点为 (-b/k, 0)，不要把 -b/k 记成 b/k。", example: "y = 2x - 4 与坐标轴围成三角形面积 = 1/2 × 2 × 4 = 4。" },
+      { id: 29, name: "两直线平行与垂直条件", cat: "函数与坐标", grade: "八年级", tier: "压轴二级结论", latex: "l_1 \\parallel l_2 \\Leftrightarrow k_1 = k_2\\;(b_1\\neq b_2),\\quad l_1 \\perp l_2 \\Leftrightarrow k_1 \\cdot k_2 = -1", desc: "直角三角形存在性、菱形/矩形压轴题快速求垂直直线斜率。", pitfall: "解答题使用 k₁·k₂ = -1 前，建议通过一线三垂直相似简写两步推导。", example: "与 y = 2x + 1 垂直的直线斜率 k = -1/2。" },
+      { id: 30, name: "反比例函数解析式与性质", cat: "函数与坐标", grade: "九年级", tier: "基础必考", latex: "y = \\frac{k}{x} \\quad (k \\neq 0)", desc: "k > 0 图像在一、三象限；k < 0 在二、四象限。", pitfall: "说增减性时必须强调“在每一个象限内”，跨象限不能直接比较！", example: "y = 6/x 中，x₁=-1 < x₂=2，但 y₁=-6 < y₂=3。" },
+      { id: 31, name: "反比例函数 k 的几何意义", cat: "函数与坐标", grade: "九年级", tier: "基础必考", latex: "S_{\\text{矩形}} = |k|,\\quad S_{\\text{Rt}\\triangle} = \\frac{1}{2}|k|", desc: "过双曲线上任意一点向两坐标轴作垂线，所得矩形面积恒为 |k|。", pitfall: "由面积反求 k 时必须结合所在象限确定正负号，切忌只写正值。", example: "图像在第二象限且矩形面积为 6，则 k = -6。" },
+      { id: 32, name: "二次函数一般式与顶点公式", cat: "函数与坐标", grade: "九年级", tier: "基础必考", latex: "y = ax^2+bx+c\\;(a\\neq 0),\\quad \\text{顶点}\\left(-\\frac{b}{2a},\\; \\frac{4ac-b^2}{4a}\\right)", desc: "对称轴为直线 x = -b/(2a)；a 决定开口方向与大小，c 为 y 轴截距。", pitfall: "判断 a, b 符号用口诀“左同右异”：对称轴在 y 轴左侧则 a, b 同号。", example: "y = x² - 4x + 3 的对称轴为 x = 2，顶点 (2, -1)。" },
+      { id: 33, name: "二次函数顶点式", cat: "函数与坐标", grade: "九年级", tier: "基础必考", latex: "y = a(x - h)^2 + k \\quad (a \\neq 0)", desc: "直接读出顶点 (h, k) 和对称轴 x = h，求最值与平移最方便。", pitfall: "括号内是 (x - h)，若式子为 (x + 2)²，则 h = -2。", example: "顶点为 (1, -3) 且过 (0, -1)，设 y = a(x-1)² - 3 得 a = 2。" },
+      { id: 34, name: "二次函数交点式（两根式）", cat: "函数与坐标", grade: "九年级", tier: "基础必考", latex: "y = a(x - x_1)(x - x_2) \\quad (a \\neq 0)", desc: "已知抛物线与 x 轴两交点 (x₁, 0)、(x₂, 0) 时优先选用。", pitfall: "对称轴即为两根中点 x = (x₁ + x₂) / 2。", example: "过 (-1, 0) 和 (3, 0) 的抛物线对称轴为 x = 1。" },
+      { id: 35, name: "函数图像平移规律", cat: "函数与坐标", grade: "九年级", tier: "基础必考", latex: "y = f(x) \\xrightarrow{\\text{右}m\\text{上}n} y = f(x - m) + n", desc: "通用口诀：自变量 x 上“左加右减”，函数整体上“上加下减”。", pitfall: "二次函数平移必须先化为顶点式，再对 x 进行左加右减。", example: "y = 2x² 向左移 1、向下移 3 得 y = 2(x+1)² - 3。" },
+      { id: 36, name: "抛物线与 x 轴弦长公式", cat: "函数与坐标", grade: "九年级", tier: "压轴二级结论", latex: "|x_1 - x_2| = \\frac{\\sqrt{b^2 - 4ac}}{|a|} = \\frac{\\sqrt{\\Delta}}{|a|} \\quad (\\Delta \\ge 0)", desc: "直接求抛物线截 x 轴所得线段 AB 的长度。", pitfall: "分母是 |a|（带绝对值），不要漏掉 a < 0 时的负号处理。", example: "y = -x² + 2x + 3 中 Δ = 16，截 x 轴长 = √16 / |-1| = 4。" },
+      { id: 37, name: "铅垂法求斜三角形面积", cat: "函数与坐标", grade: "九年级", tier: "压轴二级结论", latex: "S_{\\triangle} = \\frac{1}{2} \\times \\text{水平宽} \\times \\text{铅垂高}", desc: "二次函数压轴题求动点构成三角形最大面积的通杀模型。", pitfall: "铅垂高 PQ = y上 - y下，动点在区间内时横坐标取中点处面积最大。", example: "水平宽 OB = 3，PQ = -x²+3x，当 x = 1.5 时 Smax = 3.375。" },
+      { id: 38, name: "位似变换坐标公式", cat: "函数与坐标", grade: "九年级", tier: "基础必考", latex: "(x, y) \\longrightarrow (kx, ky) \\;\\text{或}\\; (-kx, -ky)", desc: "以原点为位似中心、相似比为 k 时，对应点坐标同乘 k 或 -k。", pitfall: "若题目未指明在同侧还是异侧，通常有两组解（同侧取 +k，异侧取 -k）！", example: "A(2, 4) 以原点为位似中心缩小为 1/2，得 (1, 2) 或 (-1, -2)。" },
+      { id: 39, name: "旋转 90° 坐标规律（绕原点）", cat: "函数与坐标", grade: "九年级", tier: "压轴二级结论", latex: "(x,y) \\xrightarrow{\\text{逆时针}90^\\circ} (-y,x),\\quad (x,y) \\xrightarrow{\\text{顺时针}90^\\circ} (y,-x)", desc: "坐标系中求正方形或等腰直角三角形顶点坐标的秒杀公式。", pitfall: "可用特值点 (1, 0) 验证：逆时针转 90° 变 (0, 1)，顺时针变 (0, -1)。", example: "(3, 2) 绕原点逆时针旋转 90° 得 (-2, 3)。" },
+      { id: 40, name: "一次函数与一元一次不等式", cat: "函数与坐标", grade: "八年级", tier: "基础必考", latex: "k_1x+b_1 > k_2x+b_2 \\Leftrightarrow \\text{直线 } l_1 \\text{ 在 } l_2 \\text{ 上方}", desc: "数形结合法：先找交点横坐标 x₀，再看哪条图像位于上方。", pitfall: "注意严格不等号 > 与 ≥ 对应的空心/实心边界。", example: "两直线交于 x = 2，x > 2 时 l₁ 在上方，则解集为 x > 2。" },
+
+      // -------- 几何与圆 (29条) --------
+      { id: 41, name: "三角形三边关系与内角和", cat: "几何与圆", grade: "七年级", tier: "基础必考", latex: "|a - b| < c < a + b,\\quad \\angle A + \\angle B + \\angle C = 180^\\circ", desc: "任意两边之和大于第三边，两边之差小于第三边；内角和 180°。", pitfall: "等腰三角形未指明腰和底时，求出边长后务必用三边关系检验！", example: "边长 3 和 7 构成等腰三角形，腰只能是 7（3+3 < 7 舍去）。" },
+      { id: 42, name: "三角形外角定理", cat: "几何与圆", grade: "八年级", tier: "基础必考", latex: "\\angle \\text{外角} = \\angle \\text{不相邻两内角之和}", desc: "三角形的一个外角等于与它不相邻的两个内角的和，且大于任一不相邻内角。", pitfall: "求折叠或飞镖模型角度时，外角定理比内角和更省步骤。", example: "已知两内角 35° 和 50°，其外角直接为 85°。" },
+      { id: 43, name: "多边形内角和与外角和", cat: "几何与圆", grade: "八年级", tier: "基础必考", latex: "S_{\\text{内}} = (n - 2)\\times 180^\\circ,\\quad S_{\\text{外}} = 360^\\circ \\;(n\\ge 3)", desc: "任何凸多边形外角和恒为 360°，与边数无关。", pitfall: "正 n 边形求边数时，用“360° ÷ 一个外角”比用内角和方程快得多。", example: "正多边形每个内角 144° ⇒ 外角 36° ⇒ n = 360/36 = 10。" },
+      { id: 44, name: "多边形对角线条数公式", cat: "几何与圆", grade: "八年级", tier: "基础必考", latex: "N = \\frac{n(n - 3)}{2} \\quad (n \\ge 3)", desc: "每个顶点可连 (n-3) 条对角线，除以 2 消除重复计数。", pitfall: "区分“从一个顶点出发的对角线 (n-3) 条”与“总对角线条数”。", example: "六边形共有 6×3/2 = 9 条对角线。" },
+      { id: 45, name: "三角形中位线定理", cat: "几何与圆", grade: "八年级", tier: "基础必考", latex: "DE \\parallel BC,\\quad DE = \\frac{1}{2}BC", desc: "连接三角形两边中点的线段平行于第三边，且等于第三边的一半。", pitfall: "几何题出现“双中点”或“中点+平行”时，优先构造中位线。", example: "任意四边形四边中点顺次相连必得平行四边形。" },
+      { id: 46, name: "直角三角形斜边中线定理", cat: "几何与圆", grade: "八年级", tier: "基础必考", latex: "CD = \\frac{1}{2}AB = AD = BD \\quad (\\angle C = 90^\\circ)", desc: "直角三角形斜边上的中线等于斜边的一半，常用于构造等腰三角形与隐圆。", pitfall: "反之，若三角形一边中线等于该边一半，则该三角形必为直角三角形。", example: "Rt△ 斜边长 10，则斜边中线长为 5。" },
+      { id: 47, name: "30° 直角三角形性质", cat: "几何与圆", grade: "八年级", tier: "基础必考", latex: "a : b : c = 1 : \\sqrt{3} : 2", desc: "30° 角所对直角边等于斜边的一半，三边之比固定为 1 : √3 : 2。", pitfall: "必须先确认是直角三角形，才能用“30° 所对边为斜边一半”。", example: "斜边为 8 时，30° 对边为 4，60° 对边为 4√3。" },
+      { id: 48, name: "等边三角形高与面积公式", cat: "几何与圆", grade: "八年级", tier: "基础必考", latex: "h = \\frac{\\sqrt{3}}{2}a,\\quad S = \\frac{\\sqrt{3}}{4}a^2", desc: "边长为 a 的等边三角形高与面积速算公式，旋转与正六边形题必用。", pitfall: "正六边形可拆为 6 个等边三角形，面积 = (3√3 / 2)a²。", example: "边长为 4 的等边三角形面积 = (√3/4)×16 = 4√3。" },
+      { id: 49, name: "勾股定理及逆定理", cat: "几何与圆", grade: "八年级", tier: "基础必考", latex: "a^2 + b^2 = c^2 \\quad (\\angle C = 90^\\circ)", desc: "直角三角形两直角边平方和等于斜边平方；逆定理用于判定直角。", pitfall: "若未说明哪条边是斜边，必须分情况讨论最长边！", example: "直角三角形两边为 3 和 4，第三边可能是 5 或 √7。" },
+      { id: 50, name: "直角三角形斜边高（等积法）", cat: "几何与圆", grade: "八年级", tier: "基础必考", latex: "h = \\frac{ab}{c}", desc: "由 1/2·ab = 1/2·ch 直接推得，求点到直线距离与圆心到弦距离极快。", pitfall: "求圆与斜边相切时的半径，本质就是求斜边上的高 h。", example: "3-4-5 直角三角形斜边上的高 h = 12/5 = 2.4。" },
+      { id: 51, name: "全等三角形判定（5大定理）", cat: "几何与圆", grade: "八年级", tier: "基础必考", latex: "\\text{SSS},\\; \\text{SAS},\\; \\text{ASA},\\; \\text{AAS},\\; \\text{HL (仅Rt}\\triangle\\text{)}", desc: "全等三角形对应边相等、对应角相等、面积相等。", pitfall: "严禁使用 SSA 或 AAA 判定全等！HL 仅适用于直角三角形。", example: "角平分线上的点到角两边距离相等即由 AAS 证明。" },
+      { id: 52, name: "特殊四边形面积公式", cat: "几何与圆", grade: "八年级", tier: "基础必考", latex: "S_{\\text{平行四边形}}=ah,\\quad S_{\\text{梯形}}=\\frac{(a+b)h}{2},\\quad S_{\\text{菱形}}=\\frac{1}{2}d_1 d_2", desc: "涵盖平行四边形、矩形、菱形、正方形与梯形的核心面积公式。", pitfall: "菱形既可用“底×高”，也可用“对角线乘积的一半”。", example: "菱形对角线为 6 和 8，则面积为 24，边长为 5。" },
+      { id: 53, name: "对角线垂直的任意四边形面积", cat: "几何与圆", grade: "八年级", tier: "压轴二级结论", latex: "S = \\frac{1}{2} d_1 d_2 \\quad (d_1 \\perp d_2)", desc: "不限于菱形和正方形，只要任意四边形的两条对角线互相垂直即成立。", pitfall: "风筝形（筝形）及坐标轴上的四边形常可直接用此公式速算。", example: "对角线垂直且长分别为 7 和 10 的四边形，面积为 35。" },
+      { id: 54, name: "相似三角形判定与性质", cat: "几何与圆", grade: "九年级", tier: "基础必考", latex: "\\frac{C_1}{C_2} = k,\\quad \\frac{S_1}{S_2} = k^2", desc: "周长比、对应高/中线/角平分线之比均等于相似比 k，面积比等于 k²。", pitfall: "最易错点：忘记面积比要平方！求边长时要确认对应顶点顺序。", example: "相似比为 2:3，则面积比为 4:9。" },
+      { id: 55, name: "射影定理（母子相似）", cat: "几何与圆", grade: "九年级", tier: "压轴二级结论", latex: "CD^2 = AD\\cdot BD,\\quad AC^2 = AD\\cdot AB,\\quad BC^2 = BD\\cdot AB", desc: "Rt△ABC（∠C=90°）中 CD ⊥ AB 于 D，由三个直角三角形两两相似推得。", pitfall: "解答题使用时先写一句“由 △ACD ∽ △CBD 得”即可满分。", example: "AD = 4, BD = 9，则斜边高 CD = √(4×9) = 6。" },
+      { id: 56, name: "角平分线性质与内角平分线定理", cat: "几何与圆", grade: "八年级", tier: "压轴二级结论", latex: "\\frac{BD}{DC} = \\frac{AB}{AC}", desc: "三角形内角平分线分对边所得两条线段与相邻两边成比例（面积法可证）。", pitfall: "大题使用需通过“等高三角形面积比等于底之比”快速证明。", example: "AB=6, AC=4, BC=5，则角平分线分 BC 为 3 和 2。" },
+      { id: 57, name: "垂径定理及推论", cat: "几何与圆", grade: "九年级", tier: "基础必考", latex: "r^2 = d^2 + \\left(\\frac{L}{2}\\right)^2", desc: "垂直于弦的直径平分弦且平分弦所对的两条弧；半径 r、弦心距 d、半弦长 L/2 构成直角三角形。", pitfall: "推论“平分弦的直径垂直于弦”必须强调“被平分的弦不是直径”！", example: "半径 5，弦长 8，则弦心距 d = √(5² - 4²) = 3。" },
+      { id: 58, name: "圆周角定理及推论", cat: "几何与圆", grade: "九年级", tier: "基础必考", latex: "\\angle \\text{圆周角} = \\frac{1}{2}\\angle \\text{圆心角}", desc: "同弧或等弧所对圆周角等于圆心角一半；直径所对圆周角为 90°。", pitfall: "一条弦所对的圆周角有两种（优弧与劣弧），两者互补，未画图时须分类讨论！", example: "圆心角 100°，所对圆周角为 50°（优弧）或 130°（劣弧）。" },
+      { id: 59, name: "圆内接四边形性质", cat: "几何与圆", grade: "九年级", tier: "基础必考", latex: "\\angle A + \\angle C = 180^\\circ,\\quad \\angle B + \\angle D = 180^\\circ", desc: "圆内接四边形的对角互补，且任一外角等于它的内对角。", pitfall: "判定“四点共圆”的两大利器：对角互补，或同侧张角相等。", example: "圆内接四边形一角为 75°，其对角为 105°。" },
+      { id: 60, name: "切线性质与切线长定理", cat: "几何与圆", grade: "九年级", tier: "基础必考", latex: "PA = PB,\\quad \\angle APO = \\angle BPO,\\quad OA \\perp PA", desc: "从圆外一点引圆的两条切线，切线长相等，圆心与该点连线平分两切线夹角。", pitfall: "证切线口诀：有公共点“连半径，证垂直”；无公共点“作垂直，证半径”。", example: "PA、PB 切 ⊙O 于 A、B，∠P = 60°，则 △PAB 为等边三角形。" },
+      { id: 61, name: "三角形内切圆半径（通用面积法）", cat: "几何与圆", grade: "九年级", tier: "压轴二级结论", latex: "r = \\frac{2S}{a + b + c}", desc: "将三角形按内心拆分为三个高为 r 的小三角形，由面积和推得。", pitfall: "适用于任意三角形，求非直角三角形内切圆半径时首选。", example: "边长 5, 5, 6 的等腰三角形 S=12，周长 16，故 r = 24/16 = 1.5。" },
+      { id: 62, name: "直角三角形内切圆半径专属公式", cat: "几何与圆", grade: "九年级", tier: "压轴二级结论", latex: "r = \\frac{a + b - c}{2}", desc: "a, b 为直角边，c 为斜边。由切线长定理直接推得，选填 3 秒出答案。", pitfall: "仅适用于直角三角形！外接圆半径 R = c/2，注意与内切圆 r 区分。", example: "6-8-10 直角三角形内切圆半径 r = (6+8-10)/2 = 2。" },
+      { id: 63, name: "弧长与扇形面积公式", cat: "几何与圆", grade: "九年级", tier: "基础必考", latex: "l = \\frac{n\\pi r}{180},\\quad S_{\\text{扇}} = \\frac{n\\pi r^2}{360} = \\frac{1}{2}lr", desc: "已知半径 r 和圆心角 n° 用角度式；已知弧长 l 和半径 r 直接用 1/2·lr。", pitfall: "公式中的 n 不带度数单位（如 60° 只代入 60）。", example: "r = 6, n = 120° ⇒ 弧长 l = 4π，面积 S = 12π。" },
+      { id: 64, name: "圆锥侧面积与全面积", cat: "几何与圆", grade: "九年级", tier: "基础必考", latex: "S_{\\text{侧}} = \\pi r l,\\quad S_{\\text{全}} = \\pi r l + \\pi r^2,\\quad \\frac{n}{360} = \\frac{r}{l}", desc: "r 为底面半径，l 为母线长；展开扇形弧长等于底面周长 2πr。", pitfall: "切勿把圆锥的高 h 当作母线 l！三者满足 h² + r² = l²。", example: "底面半径 3、高 4 的圆锥，母线 l = 5，侧面积 = 15π。" },
+      { id: 65, name: "相交弦定理与切割线定理", cat: "几何与圆", grade: "九年级", tier: "压轴二级结论", latex: "PA\\cdot PB = PC\\cdot PD,\\quad PT^2 = PA\\cdot PB", desc: "圆幂定理核心：圆内相交弦乘积相等；圆外切线平方等于割线乘积。", pitfall: "部分地区课本不作为公理，大题中可先用两组圆周角证相似再写出。", example: "切线 PT = 6，割线 PA = 4，则 PB = 36/4 = 9，弦 AB = 5。" },
+      { id: 66, name: "锐角三角函数定义", cat: "几何与圆", grade: "九年级", tier: "基础必考", latex: "\\sin A = \\frac{a}{c},\\quad \\cos A = \\frac{b}{c},\\quad \\tan A = \\frac{a}{b}", desc: "在 Rt△ABC 中：正弦=对边/斜边，余弦=邻边/斜边，正切=对边/邻边。", pitfall: "必须在直角三角形中定义！非直角三角形需先作高构造直角。", example: "a=3, b=4, c=5 ⇒ sin A = 3/5, cos A = 4/5, tan A = 3/4。" },
+      { id: 67, name: "同角与互余三角函数关系", cat: "几何与圆", grade: "九年级", tier: "基础必考", latex: "\\sin^2 A + \\cos^2 A = 1,\\quad \\tan A = \\frac{\\sin A}{\\cos A},\\quad \\sin A = \\cos(90^\\circ - A)", desc: "已知一个锐角三角函数值，快速求出其余两个。", pitfall: "锐角三角函数值恒为正数，开方时只取正值。", example: "若 sin A = 5/13，则 cos A = √(1 - 25/169) = 12/13。" },
+      { id: 68, name: "坡度（坡比）与坡角公式", cat: "几何与圆", grade: "九年级", tier: "基础必考", latex: "i = \\tan\\alpha = \\frac{h}{l} = \\frac{\\text{铅直高度}}{\\text{水平宽度}}", desc: "解直角三角形测量应用题高频概念，常写成 1 : m 的形式。", pitfall: "坡度不是坡面长度之比，分母是“水平宽度”而不是斜坡长度！", example: "坡度 i = 1 : √3 ⇒ tan α = √3/3 ⇒ 坡角 α = 30°。" },
+      { id: 69, name: "三角形面积的正弦公式", cat: "几何与圆", grade: "九年级", tier: "压轴二级结论", latex: "S_{\\triangle ABC} = \\frac{1}{2}ab\\sin C", desc: "已知两边及其夹角直接求三角形面积（本质是高 h = b·sin C）。", pitfall: "C 必须是边 a 与边 b 的夹角，钝角时 sin C = sin(180° - C)。", example: "两边 6 和 8、夹角 30°，面积 = 1/2 × 6 × 8 × 1/2 = 12。" },
+
+      // -------- 统计与概率 (8条) --------
+      { id: 70, name: "算术平均数", cat: "统计与概率", grade: "八年级", tier: "基础必考", latex: "\\bar{x} = \\frac{1}{n}(x_1 + x_2 + \\dots + x_n)", desc: "反映一组数据的平均水平，受极端值影响较大。", pitfall: "若每个数据都变为 ax + b，则新平均数为 a·x̄ + b。", example: "数据 2, 4, 6, 8 的平均数为 5。" },
+      { id: 71, name: "加权平均数", cat: "统计与概率", grade: "八年级", tier: "基础必考", latex: "\\bar{x} = \\frac{x_1 w_1 + x_2 w_2 + \\dots + x_k w_k}{w_1 + w_2 + \\dots + w_k}", desc: "各项按权重（频数、百分比或比例）加权计算平均水平。", pitfall: "分母是所有权重之和，不是项数 k！", example: "平时 80(占30%)、期末 90(占70%)，总评 = 80×0.3 + 90×0.7 = 87。" },
+      { id: 72, name: "中位数与众数", cat: "统计与概率", grade: "八年级", tier: "基础必考", latex: "n\\text{为奇取第}\\frac{n+1}{2}\\text{个};\\quad n\\text{为偶取中间两数平均}", desc: "中位数反映中等水平，不受极端值影响；众数是出现次数最多的数据。", pitfall: "求中位数前必须先按从小到大（或从大到小）排序！众数可以不唯一。", example: "排序后 1, 2, 4, 8 的中位数为 (2+4)/2 = 3。" },
+      { id: 73, name: "极差与方差公式", cat: "统计与概率", grade: "八年级", tier: "基础必考", latex: "s^2 = \\frac{1}{n}\\sum_{i=1}^{n}(x_i - \\bar{x})^2,\\quad \\text{极差} = x_{\\max} - x_{\\min}", desc: "衡量数据离散（波动）程度：方差越小，数据越稳定。", pitfall: "初中阶段方差公式分母严格除以 n（而非 n-1）；数据全加减常数方差不变，全乘 a 则方差变为 a²s²。", example: "数据 4, 5, 6 均值为 5，方差 s² = (1+0+1)/3 = 2/3。" },
+      { id: 74, name: "标准差公式", cat: "统计与概率", grade: "八年级", tier: "基础必考", latex: "s = \\sqrt{s^2} = \\sqrt{\\frac{1}{n}\\sum_{i=1}^{n}(x_i - \\bar{x})^2}", desc: "方差的算术平方根，与原数据单位一致。", pitfall: "标准差恒为非负数，同样是越小越稳定。", example: "方差 s² = 4 时，标准差 s = 2。" },
+      { id: 75, name: "扇形统计图圆心角公式", cat: "统计与概率", grade: "七年级", tier: "基础必考", latex: "\\theta = \\text{该部分百分比} \\times 360^\\circ = \\frac{\\text{频数}}{\\text{总数}} \\times 360^\\circ", desc: "统计大题第一小问必考，用于计算扇形统计图中某类别的圆心角度数。", pitfall: "注意结果要带度数符号“°”，并先核对样本总数是否已准确求出。", example: "50 人中有 15 人选 A，则圆心角 = (15/50)×360° = 108°。" },
+      { id: 76, name: "古典概型概率公式", cat: "统计与概率", grade: "九年级", tier: "基础必考", latex: "P(A) = \\frac{m}{n} \\quad (0 \\le P(A) \\le 1)", desc: "所有等可能结果共 n 种，其中事件 A 占 m 种；两步试验用列表法或树状图。", pitfall: "务必分清“放回抽样”与“不放回抽样”，不放回时第二步结果数减 1。", example: "同时掷两枚硬币，一正一反的概率为 2/4 = 1/2。" },
+      { id: 77, name: "频率估计概率与样本估计总体", cat: "统计与概率", grade: "九年级", tier: "基础必考", latex: "\\text{频率} = \\frac{m}{n} \\xrightarrow{n\\text{很大}} P(A),\\quad \\text{总体数量} \\approx \\text{总体总数} \\times \\text{样本比例}", desc: "通过大量重复试验的稳定频率估计概率，或用捕获-标记-重捕法估算总数。", pitfall: "试验次数很少时，频率可能与概率偏差较大，不能直接画等号。", example: "标记 50 条鱼放回，重捕 100 条中有 5 条标记，估计池塘约 1000 条鱼。" }
+    ];
+
+    /* ==================== 2. 通用数学渲染与辅助函数 ==================== */
+    function renderMathElement(el, latex) {
+      if (window.katex && typeof window.katex.render === "function") {
+        try {
+          window.katex.render(latex, el, { throwOnError: false, displayMode: false });
+          return;
+        } catch (e) {
+          // fallback below
+        }
+      }
+      el.textContent = latex;
+    }
+
+    function cleanZero(num, digits) {
+      const n = Number(num);
+      if (Math.abs(n) < 1e-9) return (0).toFixed(digits === undefined ? 0 : digits);
+      return digits === undefined ? String(Number(n.toFixed(4))) : n.toFixed(digits);
+    }
+
+    function fmtNum(n) {
+      if (Math.abs(n) < 1e-9) return "0";
+      const r = Math.round(n * 1000) / 1000;
+      return String(r);
+    }
+
+    /* ==================== 3. 主导航切换 ==================== */
+    const views = ["library", "algebra", "function", "geometry", "stats"];
+    let activeView = "library";
+
+    document.getElementById("mainNav").addEventListener("click", function (e) {
+      const btn = e.target.closest("button[data-view]");
+      if (!btn) return;
+      const target = btn.getAttribute("data-view");
+      activeView = target;
+
+      document.querySelectorAll("#mainNav .nav-btn").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-view") === target);
+      });
+      views.forEach(function (v) {
+        const sec = document.getElementById("view-" + v);
+        if (sec) sec.classList.toggle("hidden", v !== target);
+      });
+
+      // 切换到可视化标签时立即重绘对应画布
+      if (target === "algebra") { drawAlgebra(); solveQuadratic(); }
+      if (target === "function") { drawLead(); drawShift(); drawInverse(); }
+      if (target === "geometry") { drawIncircle(); drawCircleAngle(); drawPythag(); drawPolygon(); }
+      if (target === "stats") { drawVariance(); drawProbChart(); }
+    });
+
+    /* ==================== 4. 公式库筛选与渲染 ==================== */
+    const MASTERED_STORAGE_KEY = "junior_math_mastered_ids_v1";
+    const masteredIds = new Set();
+    try {
+      const saved = localStorage.getItem(MASTERED_STORAGE_KEY);
+      if (saved) {
+        JSON.parse(saved).forEach(function (id) { masteredIds.add(Number(id)); });
+      }
+    } catch (e) {}
+
+    function saveMastered() {
+      try {
+        localStorage.setItem(MASTERED_STORAGE_KEY, JSON.stringify(Array.from(masteredIds)));
+      } catch (e) {}
+    }
+
+    const filterState = { cat: "全部", grade: "全部", tier: "全部", query: "", hideMastered: false };
+
+    function updateMasteredControls() {
+      const count = masteredIds.size;
+      const badge = document.getElementById("masteredCountBadge");
+      const hideBtn = document.getElementById("toggleHideMasteredBtn");
+      const clearBtn = document.getElementById("clearMasteredBtn");
+
+      if (badge) badge.textContent = "已掌握 " + count + " / " + FORMULAS.length;
+      if (clearBtn) clearBtn.classList.toggle("hidden", count === 0);
+      if (hideBtn) {
+        if (filterState.hideMastered) {
+          hideBtn.textContent = "已隐藏已掌握 (" + count + ") · 点击显示";
+          hideBtn.className = "px-3 py-1 rounded-full border border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700 font-semibold transition";
+        } else {
+          hideBtn.textContent = "隐藏已掌握" + (count > 0 ? " (" + count + ")" : "");
+          hideBtn.className = "px-3 py-1 rounded-full border border-emerald-300 bg-white text-emerald-700 hover:bg-emerald-50 font-semibold transition";
+        }
+      }
+    }
+
+    function renderFormulaCards() {
+      const grid = document.getElementById("formulaGrid");
+      const q = filterState.query.trim().toLowerCase();
+
+      const matched = FORMULAS.filter(function (f) {
+        if (filterState.hideMastered && masteredIds.has(f.id)) return false;
+        if (filterState.cat !== "全部" && f.cat !== filterState.cat) return false;
+        if (filterState.grade !== "全部" && f.grade !== filterState.grade) return false;
+        if (filterState.tier !== "全部" && f.tier !== filterState.tier) return false;
+        if (q) {
+          const hay = (f.name + " " + f.cat + " " + f.grade + " " + f.desc + " " + f.pitfall + " " + f.example + " " + f.latex).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("formulaCountText").textContent = "当前显示 " + matched.length + " / " + FORMULAS.length + " 条公式";
+      updateMasteredControls();
+      grid.innerHTML = "";
+
+      if (matched.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 text-sm space-y-2";
+        if (filterState.hideMastered && masteredIds.size > 0) {
+          empty.innerHTML = '<div>当前筛选下的公式已全部掌握，或均被隐藏。</div><button type="button" id="showAllFromEmptyBtn" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">显示已掌握公式</button>';
+        } else {
+          empty.textContent = "没有找到匹配的公式，请尝试切换筛选条件或清空搜索关键词。";
+        }
+        grid.appendChild(empty);
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      matched.forEach(function (f) {
+        const isMastered = masteredIds.has(f.id);
+        const card = document.createElement("article");
+        card.className = isMastered
+          ? "bg-emerald-50/40 rounded-2xl border border-emerald-300 shadow-sm hover:shadow-md transition p-4 flex flex-col gap-3"
+          : "bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition p-4 flex flex-col gap-3";
+
+        const isAdv = f.tier === "压轴二级结论";
+        const tierBadge = isAdv
+          ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">★ 压轴二级结论</span>'
+          : '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-medium">基础必考</span>';
+
+        const masterBtn = isMastered
+          ? '<button type="button" data-master-id="' + f.id + '" class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white hover:bg-emerald-700 text-[11px] font-semibold shrink-0 transition" title="点击取消已掌握">✓ 已掌握</button>'
+          : '<button type="button" data-master-id="' + f.id + '" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 hover:bg-emerald-100 hover:text-emerald-700 text-[11px] font-medium shrink-0 transition" title="标记为已掌握">标记已掌握</button>';
+
+        card.innerHTML =
+          '<div class="flex items-start justify-between gap-2">' +
+            '<h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">' + f.id + '. ' + f.name + '</h3>' +
+            masterBtn +
+          '</div>' +
+          '<div class="flex flex-wrap items-center gap-1.5">' +
+            '<span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[11px] font-semibold">' + f.grade + '</span>' +
+            '<span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-medium">' + f.cat + '</span>' +
+            tierBadge +
+          '</div>' +
+          '<div class="formula-display bg-slate-50 border border-slate-100 rounded-xl px-3 py-3 text-center min-h-[54px] flex items-center justify-center"></div>' +
+          '<p class="text-xs sm:text-sm text-slate-600 leading-relaxed">' + f.desc + '</p>' +
+          '<div class="px-3 py-2 rounded-xl bg-orange-50 border border-orange-100 text-xs text-orange-800 leading-relaxed">' +
+            '<strong>易错提醒：</strong>' + f.pitfall +
+          '</div>' +
+          '<details class="mt-auto pt-2 border-t border-dashed border-slate-200 text-xs sm:text-sm">' +
+            '<summary class="cursor-pointer font-semibold text-blue-600 hover:text-blue-700 select-none">查看典型例题与速解 ▾</summary>' +
+            '<div class="mt-2 p-2.5 rounded-lg bg-slate-50 text-slate-700 leading-relaxed">' + f.example + '</div>' +
+          '</details>';
+
+        const mathEl = card.querySelector(".formula-display");
+        renderMathElement(mathEl, f.latex);
+        frag.appendChild(card);
+      });
+
+      grid.appendChild(frag);
+    }
+
+    // 卡片“标记已掌握”与空状态“显示已掌握”事件委托
+    document.getElementById("formulaGrid").addEventListener("click", function (e) {
+      const mBtn = e.target.closest("button[data-master-id]");
+      if (mBtn) {
+        const id = Number(mBtn.getAttribute("data-master-id"));
+        if (masteredIds.has(id)) masteredIds.delete(id);
+        else masteredIds.add(id);
+        saveMastered();
+        renderFormulaCards();
+        return;
+      }
+      if (e.target.closest("#showAllFromEmptyBtn")) {
+        filterState.hideMastered = false;
+        renderFormulaCards();
+      }
+    });
+
+    document.getElementById("toggleHideMasteredBtn").addEventListener("click", function () {
+      filterState.hideMastered = !filterState.hideMastered;
+      renderFormulaCards();
+    });
+
+    document.getElementById("clearMasteredBtn").addEventListener("click", function () {
+      masteredIds.clear();
+      filterState.hideMastered = false;
+      saveMastered();
+      renderFormulaCards();
+    });
+
+    // 绑定四重筛选事件
+    document.getElementById("catFilters").addEventListener("click", function (e) {
+      const btn = e.target.closest("button[data-cat]");
+      if (!btn) return;
+      filterState.cat = btn.getAttribute("data-cat");
+      document.querySelectorAll("#catFilters button").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      renderFormulaCards();
+    });
+
+    document.getElementById("gradeFilters").addEventListener("click", function (e) {
+      const btn = e.target.closest("button[data-grade]");
+      if (!btn) return;
+      filterState.grade = btn.getAttribute("data-grade");
+      document.querySelectorAll("#gradeFilters button").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      renderFormulaCards();
+    });
+
+    document.getElementById("tierFilters").addEventListener("click", function (e) {
+      const btn = e.target.closest("button[data-tier]");
+      if (!btn) return;
+      filterState.tier = btn.getAttribute("data-tier");
+      document.querySelectorAll("#tierFilters button").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      renderFormulaCards();
+    });
+
+    const searchInput = document.getElementById("formulaSearch");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    searchInput.addEventListener("input", function () {
+      filterState.query = searchInput.value;
+      clearSearchBtn.classList.toggle("hidden", !filterState.query);
+      renderFormulaCards();
+    });
+    clearSearchBtn.addEventListener("click", function () {
+      searchInput.value = "";
+      filterState.query = "";
+      clearSearchBtn.classList.add("hidden");
+      renderFormulaCards();
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", function () {
+      filterState.cat = "全部";
+      filterState.grade = "全部";
+      filterState.tier = "全部";
+      filterState.query = "";
+      filterState.hideMastered = false;
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      document.querySelectorAll("#catFilters button").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-cat") === "全部"); });
+      document.querySelectorAll("#gradeFilters button").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-grade") === "全部"); });
+      document.querySelectorAll("#tierFilters button").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-tier") === "全部"); });
+      renderFormulaCards();
+    });
+
+    // 特殊角表交互
+    const TRIG_HINTS = {
+      sin30: "sin 30° = 1/2：在 30°-60°-90° 直角三角形（三边比 1 : √3 : 2）中，30° 对边为 1，斜边为 2。",
+      sin45: "sin 45° = √2/2：在等腰直角三角形（三边比 1 : 1 : √2）中，1 / √2 分母有理化即得 √2/2。",
+      sin60: "sin 60° = √3/2：在 1 : √3 : 2 直角三角形中，60° 对边为 √3，斜边为 2。",
+      cos30: "cos 30° = √3/2：30° 的邻边正是 60° 的对边，所以 cos 30° = sin 60° = √3/2。",
+      cos45: "cos 45° = √2/2：等腰直角三角形两直角边相等，因此 sin 45° = cos 45° = √2/2。",
+      cos60: "cos 60° = 1/2：60° 的邻边是 30° 的对边，所以 cos 60° = sin 30° = 1/2。",
+      tan30: "tan 30° = √3/3：对边/邻边 = 1 / √3，分母有理化得 √3/3。",
+      tan45: "tan 45° = 1：等腰直角三角形对边与邻边相等，比值恒为 1。",
+      tan60: "tan 60° = √3：对边/邻边 = √3 / 1 = √3，坡角 60° 时坡比即为 √3 : 1。"
+    };
+    document.getElementById("toggleTrigTableBtn").addEventListener("click", function () {
+      const panel = document.getElementById("trigTablePanel");
+      const arrow = document.getElementById("trigTableArrow");
+      const isHidden = panel.classList.toggle("hidden");
+      arrow.textContent = isHidden ? "展开 ▼" : "收起 ▲";
+    });
+    document.getElementById("trigTableBody").addEventListener("click", function (e) {
+      const btn = e.target.closest("button[data-trig]");
+      if (!btn) return;
+      const key = btn.getAttribute("data-trig");
+      document.querySelectorAll(".trig-cell").forEach(function (c) {
+        c.classList.remove("bg-blue-600", "text-white");
+        c.classList.add("text-blue-700");
+      });
+      btn.classList.add("bg-blue-600", "text-white");
+      btn.classList.remove("text-blue-700");
+      document.getElementById("trigHintBox").textContent = TRIG_HINTS[key] || "";
+    });
+
+    /* ==================== 5. 代数实验室 ==================== */
+    let algMode = "sumSq";
+    const algASlider = document.getElementById("algASlider");
+    const algBSlider = document.getElementById("algBSlider");
+    const algMorphSlider = document.getElementById("algMorphSlider");
+
+    document.getElementById("algModeBtns").addEventListener("click", function (e) {
+      const btn = e.target.closest("button[data-mode]");
+      if (!btn) return;
+      algMode = btn.getAttribute("data-mode");
+      document.querySelectorAll("#algModeBtns button").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      document.getElementById("algMorphWrap").classList.toggle("hidden", algMode !== "sqDiff");
+      drawAlgebra();
+    });
+
+    function drawAlgebra() {
+      let a = parseFloat(algASlider.value);
+      let b = parseFloat(algBSlider.value);
+      if (algMode !== "sumSq" && b >= a) {
+        b = Math.max(1, a - 1);
+        algBSlider.value = String(b);
+      }
+      document.getElementById("algAVal").textContent = fmtNum(a);
+      document.getElementById("algBVal").textContent = fmtNum(b);
+
+      const canvas = document.getElementById("algebraCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const readout = document.getElementById("algReadout");
+      ctx.font = "600 13px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      if (algMode === "sumSq") {
+        const total = a + b;
+        const size = 230;
+        const scale = size / total;
+        const sa = a * scale, sb = b * scale;
+        const ox = (W - size) / 2, oy = (H - size) / 2;
+
+        // a^2
+        ctx.fillStyle = "#dbeafe"; ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 2;
+        ctx.fillRect(ox, oy, sa, sa); ctx.strokeRect(ox, oy, sa, sa);
+        ctx.fillStyle = "#1e3a8a"; ctx.fillText("a² = " + fmtNum(a * a), ox + sa / 2, oy + sa / 2);
+
+        // ab 右上
+        ctx.fillStyle = "#dcfce7"; ctx.strokeStyle = "#16a34a";
+        ctx.fillRect(ox + sa, oy, sb, sa); ctx.strokeRect(ox + sa, oy, sb, sa);
+        ctx.fillStyle = "#14532d"; ctx.fillText("ab = " + fmtNum(a * b), ox + sa + sb / 2, oy + sa / 2);
+
+        // ab 左下
+        ctx.fillStyle = "#dcfce7"; ctx.strokeStyle = "#16a34a";
+        ctx.fillRect(ox, oy + sa, sa, sb); ctx.strokeRect(ox, oy + sa, sa, sb);
+        ctx.fillStyle = "#14532d"; ctx.fillText("ab = " + fmtNum(a * b), ox + sa / 2, oy + sa + sb / 2);
+
+        // b^2
+        ctx.fillStyle = "#fef3c7"; ctx.strokeStyle = "#d97706";
+        ctx.fillRect(ox + sa, oy + sa, sb, sb); ctx.strokeRect(ox + sa, oy + sa, sb, sb);
+        ctx.fillStyle = "#78350f"; ctx.fillText("b²=" + fmtNum(b * b), ox + sa + sb / 2, oy + sa + sb / 2);
+
+        readout.innerHTML =
+          "<strong>完全平方和验证：</strong>(" + fmtNum(a) + " + " + fmtNum(b) + ")² = " + fmtNum(total * total) +
+          "<br>面积拆分：a² (" + fmtNum(a * a) + ") + 2ab (" + fmtNum(2 * a * b) + ") + b² (" + fmtNum(b * b) + ") = <strong>" + fmtNum(a * a + 2 * a * b + b * b) + "</strong>";
+      } else if (algMode === "diffSq") {
+        const size = 230;
+        const scale = size / a;
+        const sab = (a - b) * scale;
+        const sb = b * scale;
+        const ox = (W - size) / 2, oy = (H - size) / 2;
+
+        // 整体 a^2 底色
+        ctx.fillStyle = "#f1f5f9"; ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.5;
+        ctx.fillRect(ox, oy, size, size); ctx.strokeRect(ox, oy, size, size);
+
+        // (a-b)^2 主块
+        ctx.fillStyle = "#dbeafe"; ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 2;
+        ctx.fillRect(ox, oy, sab, sab); ctx.strokeRect(ox, oy, sab, sab);
+        ctx.fillStyle = "#1e3a8a"; ctx.fillText("(a-b)² = " + fmtNum((a - b) * (a - b)), ox + sab / 2, oy + sab / 2);
+
+        // 右侧与底侧减去条
+        ctx.fillStyle = "rgba(244, 63, 94, 0.16)"; ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 1.5;
+        ctx.fillRect(ox + sab, oy, sb, sab); ctx.strokeRect(ox + sab, oy, sb, sab);
+        ctx.fillRect(ox, oy + sab, sab, sb); ctx.strokeRect(ox, oy + sab, sab, sb);
+
+        // 右下重叠 b^2
+        ctx.fillStyle = "#fef3c7"; ctx.strokeStyle = "#d97706";
+        ctx.fillRect(ox + sab, oy + sab, sb, sb); ctx.strokeRect(ox + sab, oy + sab, sb, sb);
+        ctx.fillStyle = "#78350f"; ctx.fillText("+b²", ox + sab + sb / 2, oy + sab + sb / 2);
+
+        readout.innerHTML =
+          "<strong>完全平方差验证：</strong>(" + fmtNum(a) + " - " + fmtNum(b) + ")² = " + fmtNum((a - b) * (a - b)) +
+          "<br>从大正方形 a² (" + fmtNum(a * a) + ") 减去两个 ab (" + fmtNum(2 * a * b) + ")，右下角 b² (" + fmtNum(b * b) + ") 被多减一次须补回，得 <strong>" + fmtNum(a * a - 2 * a * b + b * b) + "</strong>。";
+      } else {
+        const t = parseFloat(algMorphSlider.value) / 100;
+        document.getElementById("algMorphVal").textContent = Math.round(t * 100) + "%";
+        const scale = 22;
+        const sa = a * scale, sb = b * scale, sab = (a - b) * scale;
+        const ox = 45, oy = 60;
+
+        // 上半部分稳定矩形 a × (a-b)
+        ctx.fillStyle = "#dbeafe"; ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 2;
+        ctx.fillRect(ox, oy, sa, sab); ctx.strokeRect(ox, oy, sa, sab);
+        ctx.fillStyle = "#1e3a8a"; ctx.fillText("a × (a-b)", ox + sa / 2, oy + sab / 2);
+
+        // 被挖掉的 b^2 虚线框
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = "#94a3b8";
+        ctx.strokeRect(ox + sab, oy + sab, sb, sb);
+        ctx.fillStyle = "#94a3b8";
+        ctx.fillText("挖去 b²", ox + sab + sb / 2, oy + sab + sb / 2);
+        ctx.restore();
+
+        // 移动块：从底部 (ox, oy+sab, sab, sb) 旋转90°拼到右侧 (ox+sa, oy, sb, sab)
+        const startX = ox + sab / 2, startY = oy + sab + sb / 2;
+        const endX = ox + sa + sb / 2, endY = oy + sab / 2;
+        const cx = startX + (endX - startX) * t;
+        const cy = startY + (endY - startY) * t;
+        const angle = -Math.PI / 2 * t;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle);
+        ctx.fillStyle = "#dcfce7"; ctx.strokeStyle = "#16a34a"; ctx.lineWidth = 2;
+        ctx.fillRect(-sab / 2, -sb / 2, sab, sb);
+        ctx.strokeRect(-sab / 2, -sb / 2, sab, sb);
+        ctx.fillStyle = "#14532d";
+        ctx.fillText("拼补块", 0, 0);
+        ctx.restore();
+
+        readout.innerHTML =
+          "<strong>平方差拼补验证：</strong>a² - b² = " + fmtNum(a * a) + " - " + fmtNum(b * b) + " = <strong>" + fmtNum(a * a - b * b) + "</strong>" +
+          "<br>拼成长方形后：长 (a+b) = " + fmtNum(a + b) + "，宽 (a-b) = " + fmtNum(a - b) + "，面积 = <strong>" + fmtNum((a + b) * (a - b)) + "</strong>。";
+      }
+    }
+
+    algASlider.addEventListener("input", drawAlgebra);
+    algBSlider.addEventListener("input", drawAlgebra);
+    algMorphSlider.addEventListener("input", drawAlgebra);
+
+    // 一元二次方程求解器
+    const quadA = document.getElementById("quadA");
+    const quadB = document.getElementById("quadB");
+    const quadC = document.getElementById("quadC");
+
+    function formatPoly(a, b, c) {
+      let s = (a === 1 ? "" : a === -1 ? "-" : fmtNum(a)) + "x²";
+      if (b > 0) s += " + " + (b === 1 ? "" : fmtNum(b)) + "x";
+      else if (b < 0) s += " - " + (b === -1 ? "" : fmtNum(Math.abs(b))) + "x";
+      if (c > 0) s += " + " + fmtNum(c);
+      else if (c < 0) s += " - " + fmtNum(Math.abs(c));
+      return s + " = 0";
+    }
+
+    function solveQuadratic() {
+      const a = parseFloat(quadA.value);
+      const b = parseFloat(quadB.value);
+      const c = parseFloat(quadC.value);
+      const box = document.getElementById("quadResult");
+
+      if (isNaN(a) || isNaN(b) || isNaN(c)) {
+        box.innerHTML = '<div class="text-rose-600 font-semibold">请输入完整的实数系数 a, b, c。</div>';
+        return;
+      }
+      if (Math.abs(a) < 1e-12) {
+        box.innerHTML = '<div class="text-amber-700 font-semibold">提示：a = 0 时不是一元二次方程！</div>' +
+          (Math.abs(b) > 1e-12
+            ? '<div class="text-slate-700">退化为一元一次方程，唯一解为 x = ' + cleanZero(-c / b, 3) + '。</div>'
+            : '<div class="text-slate-700">常数方程 ' + fmtNum(c) + ' = 0，' + (Math.abs(c) < 1e-12 ? '恒成立。' : '无解。') + '</div>');
+        return;
+      }
+
+      const delta = b * b - 4 * a * c;
+      const eqStr = formatPoly(a, b, c);
+      let html = '<div><strong>标准方程：</strong><span class="font-mono text-blue-700">' + eqStr + '</span></div>';
+      html += '<div><strong>1. 判别式：</strong>Δ = b² - 4ac = (' + fmtNum(b) + ')² - 4×(' + fmtNum(a) + ')×(' + fmtNum(c) + ') = <strong class="' + (delta >= 0 ? 'text-emerald-700' : 'text-rose-600') + '">' + fmtNum(delta) + '</strong></div>';
+
+      if (delta > 1e-12) {
+        const sqrtD = Math.sqrt(delta);
+        const x1 = (-b + sqrtD) / (2 * a);
+        const x2 = (-b - sqrtD) / (2 * a);
+        html += '<div><strong>2. 求根结果（Δ > 0，两不等实根）：</strong><br>x₁ = <strong class="text-blue-700">' + cleanZero(x1, 4) + '</strong>，x₂ = <strong class="text-blue-700">' + cleanZero(x2, 4) + '</strong></div>';
+        html += '<div class="pt-2 border-t border-slate-200 text-xs text-slate-600"><strong>3. 韦达定理验算：</strong>x₁ + x₂ = -b/a = <strong>' + cleanZero(-b / a, 4) + '</strong>；x₁·x₂ = c/a = <strong>' + cleanZero(c / a, 4) + '</strong></div>';
+      } else if (Math.abs(delta) <= 1e-12) {
+        const x0 = -b / (2 * a);
+        html += '<div><strong>2. 求根结果（Δ = 0，两相等实根）：</strong>x₁ = x₂ = <strong class="text-blue-700">' + cleanZero(x0, 4) + '</strong></div>';
+        html += '<div class="pt-2 border-t border-slate-200 text-xs text-slate-600"><strong>3. 韦达定理验算：</strong>x₁ + x₂ = <strong>' + cleanZero(-b / a, 4) + '</strong>；x₁·x₂ = <strong>' + cleanZero(c / a, 4) + '</strong></div>';
+      } else {
+        html += '<div class="text-rose-600 font-semibold">2. 结论（Δ < 0）：方程在实数范围内无实数根。</div>';
+        html += '<div class="pt-2 border-t border-slate-200 text-xs text-slate-500">注意：因 Δ < 0，实数范围内不可直接使用韦达定理。</div>';
+      }
+      box.innerHTML = html;
+    }
+
+    [quadA, quadB, quadC].forEach(function (inp) { inp.addEventListener("input", solveQuadratic); });
+    document.querySelectorAll(".qpreset-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const parts = btn.getAttribute("data-qpreset").split(",");
+        quadA.value = parts[0]; quadB.value = parts[1]; quadC.value = parts[2];
+        solveQuadratic();
+      });
+    });
+
+    /* ==================== 6. 函数与铅垂法实验室 ==================== */
+    document.getElementById("funcSubTabs").addEventListener("click", function (e) {
+      const btn = e.target.closest("button[data-ftab]");
+      if (!btn) return;
+      const tab = btn.getAttribute("data-ftab");
+      document.querySelectorAll("#funcSubTabs button").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      ["lead", "shift", "inverse"].forEach(function (k) {
+        document.getElementById("ftab-" + k).classList.toggle("hidden", k !== tab);
+      });
+      if (tab === "lead") drawLead();
+      if (tab === "shift") drawShift();
+      if (tab === "inverse") drawInverse();
+    });
+
+    // 6.1 铅垂法画板
+    const leadXSlider = document.getElementById("leadXSlider");
+    function drawLead() {
+      const xp = parseFloat(leadXSlider.value);
+      const yp = -xp * xp + 2 * xp + 3;
+      const yq = -xp + 3;
+      const pq = yp - yq; // -x^2 + 3x
+      const area = 0.5 * 3 * pq;
+
+      document.getElementById("leadXVal").textContent = xp.toFixed(2);
+      document.getElementById("leadPCoord").textContent = "(" + xp.toFixed(2) + ", " + yp.toFixed(2) + ")";
+      document.getElementById("leadQCoord").textContent = "(" + xp.toFixed(2) + ", " + yq.toFixed(2) + ")";
+      document.getElementById("leadPQVal").textContent = pq.toFixed(3);
+      document.getElementById("leadAreaVal").textContent = area.toFixed(3);
+      document.getElementById("leadAreaBar").style.width = Math.min(100, (area / 3.375) * 100).toFixed(1) + "%";
+
+      const canvas = document.getElementById("leadCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // 坐标映射：x in [-1.8, 3.8], y in [-1.2, 4.8]
+      const xMin = -1.8, xMax = 3.8, yMin = -1.2, yMax = 4.8;
+      const toX = function (x) { return ((x - xMin) / (xMax - xMin)) * W; };
+      const toY = function (y) { return H - ((y - yMin) / (yMax - yMin)) * H; };
+
+      // 网格
+      ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1;
+      for (let gx = -1; gx <= 3; gx++) {
+        ctx.beginPath(); ctx.moveTo(toX(gx), 0); ctx.lineTo(toX(gx), H); ctx.stroke();
+      }
+      for (let gy = -1; gy <= 4; gy++) {
+        ctx.beginPath(); ctx.moveTo(0, toY(gy)); ctx.lineTo(W, toY(gy)); ctx.stroke();
+      }
+
+      // 坐标轴
+      ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0, toY(0)); ctx.lineTo(W, toY(0)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(toX(0), 0); ctx.lineTo(toX(0), H); ctx.stroke();
+
+      // 三角形 PBC 阴影
+      ctx.fillStyle = "rgba(37, 99, 235, 0.16)";
+      ctx.beginPath();
+      ctx.moveTo(toX(0), toY(3));
+      ctx.lineTo(toX(3), toY(0));
+      ctx.lineTo(toX(xp), toY(yp));
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      // 抛物线 y = -x^2 + 2x + 3
+      ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      let started = false;
+      for (let x = -1.5; x <= 3.5; x += 0.04) {
+        const y = -x * x + 2 * x + 3;
+        if (!started) { ctx.moveTo(toX(x), toY(y)); started = true; }
+        else ctx.lineTo(toX(x), toY(y));
+      }
+      ctx.stroke();
+
+      // 直线 BC: y = -x + 3
+      ctx.strokeStyle = "#059669"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(toX(-0.5), toY(3.5)); ctx.lineTo(toX(3.5), toY(-0.5)); ctx.stroke();
+
+      // 铅垂辅助虚线 + 高亮 PQ
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(toX(xp), toY(0)); ctx.lineTo(toX(xp), toY(yq)); ctx.stroke();
+      ctx.restore();
+
+      ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(toX(xp), toY(yp)); ctx.lineTo(toX(xp), toY(yq)); ctx.stroke();
+
+      // 水平宽 OB 标记
+      ctx.strokeStyle = "#d97706"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(toX(0), toY(0)); ctx.lineTo(toX(3), toY(0)); ctx.stroke();
+
+      // 关键点
+      function drawPt(x, y, color, label, dx, dy) {
+        ctx.fillStyle = color;
+        ctx.beginPath(); ctx.arc(toX(x), toY(y), 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#0f172a"; ctx.font = "600 12px Inter, sans-serif";
+        ctx.fillText(label, toX(x) + dx, toY(y) + dy);
+      }
+      drawPt(0, 3, "#059669", "C(0,3)", 8, -8);
+      drawPt(3, 0, "#059669", "B(3,0)", 8, -8);
+      drawPt(xp, yp, "#2563eb", "P", 8, -8);
+      drawPt(xp, yq, "#e11d48", "Q", 8, 14);
+      ctx.fillStyle = "#b45309"; ctx.font = "600 12px Inter, sans-serif";
+      ctx.fillText("水平宽 OB = 3", toX(1.1), toY(0) + 18);
+    }
+
+    leadXSlider.addEventListener("input", drawLead);
+    document.getElementById("leadMaxBtn").addEventListener("click", function () {
+      leadXSlider.value = "1.5";
+      drawLead();
+    });
+
+    // 6.2 二次函数平移画板
+    const shiftASlider = document.getElementById("shiftASlider");
+    const shiftHSlider = document.getElementById("shiftHSlider");
+    const shiftKSlider = document.getElementById("shiftKSlider");
+
+    function formatVertexEq(a, h, k) {
+      const aStr = a === 1 ? "" : a === -1 ? "-" : fmtNum(a);
+      const xPart = h === 0 ? "x²" : (h > 0 ? "(x - " + fmtNum(h) + ")²" : "(x + " + fmtNum(Math.abs(h)) + ")²");
+      const kPart = k === 0 ? "" : (k > 0 ? " + " + fmtNum(k) : " - " + fmtNum(Math.abs(k)));
+      return "y = " + aStr + xPart + kPart;
+    }
+
+    function drawShift() {
+      let a = parseFloat(shiftASlider.value);
+      if (Math.abs(a) < 1e-9) { a = 0.5; shiftASlider.value = "0.5"; }
+      const h = parseFloat(shiftHSlider.value);
+      const k = parseFloat(shiftKSlider.value);
+
+      document.getElementById("shiftAVal").textContent = fmtNum(a);
+      document.getElementById("shiftHVal").textContent = fmtNum(h);
+      document.getElementById("shiftKVal").textContent = fmtNum(k);
+
+      const canvas = document.getElementById("shiftCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const xMin = -6, xMax = 6, yMin = -6, yMax = 6;
+      const toX = function (x) { return ((x - xMin) / (xMax - xMin)) * W; };
+      const toY = function (y) { return H - ((y - yMin) / (yMax - yMin)) * H; };
+
+      ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1;
+      for (let i = -5; i <= 5; i++) {
+        ctx.beginPath(); ctx.moveTo(toX(i), 0); ctx.lineTo(toX(i), H); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, toY(i)); ctx.lineTo(W, toY(i)); ctx.stroke();
+      }
+      ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0, toY(0)); ctx.lineTo(W, toY(0)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(toX(0), 0); ctx.lineTo(toX(0), H); ctx.stroke();
+
+      // 基准抛物线虚线 y = ax^2
+      ctx.save();
+      ctx.setLineDash([6, 5]);
+      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let x = xMin; x <= xMax; x += 0.08) {
+        const y = a * x * x;
+        if (x === xMin) ctx.moveTo(toX(x), toY(y));
+        else ctx.lineTo(toX(x), toY(y));
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // 对称轴虚线
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = "#10b981"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(toX(h), 0); ctx.lineTo(toX(h), H); ctx.stroke();
+      ctx.restore();
+
+      // 平移后实线
+      ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      for (let x = xMin; x <= xMax; x += 0.08) {
+        const y = a * (x - h) * (x - h) + k;
+        if (x === xMin) ctx.moveTo(toX(x), toY(y));
+        else ctx.lineTo(toX(x), toY(y));
+      }
+      ctx.stroke();
+
+      // 顶点
+      ctx.fillStyle = "#e11d48";
+      ctx.beginPath(); ctx.arc(toX(h), toY(k), 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#0f172a"; ctx.font = "600 12px Inter, sans-serif";
+      ctx.fillText("顶点(" + fmtNum(h) + ", " + fmtNum(k) + ")", toX(h) + 8, toY(k) - 8);
+
+      const hMove = h === 0 ? "不左右平移" : (h > 0 ? "向右平移 " + fmtNum(h) + " 单位" : "向左平移 " + fmtNum(Math.abs(h)) + " 单位");
+      const kMove = k === 0 ? "不上下平移" : (k > 0 ? "向上平移 " + fmtNum(k) + " 单位" : "向下平移 " + fmtNum(Math.abs(k)) + " 单位");
+      document.getElementById("shiftReadout").innerHTML =
+        '<div><strong>当前解析式：</strong><span class="font-mono text-blue-700 font-bold">' + formatVertexEq(a, h, k) + '</span></div>' +
+        '<div><strong>平移路径：</strong>由 y = ' + (a === 1 ? "" : a === -1 ? "-" : fmtNum(a)) + 'x² ' + hMove + '，再' + kMove + '</div>' +
+        '<div><strong>顶点与对称轴：</strong>顶点 (' + fmtNum(h) + ', ' + fmtNum(k) + ')，对称轴 x = ' + fmtNum(h) + '</div>' +
+        '<div><strong>开口方向：</strong>' + (a > 0 ? '向上（有最小值 ' + fmtNum(k) + '）' : '向下（有最大值 ' + fmtNum(k) + '）') + '</div>';
+    }
+
+    [shiftASlider, shiftHSlider, shiftKSlider].forEach(function (s) { s.addEventListener("input", drawShift); });
+
+    // 6.3 反比例函数画板
+    const invKSlider = document.getElementById("invKSlider");
+    const invXSlider = document.getElementById("invXSlider");
+    function drawInverse() {
+      let k = parseFloat(invKSlider.value);
+      if (k === 0) { k = 1; invKSlider.value = "1"; }
+      const xp = parseFloat(invXSlider.value);
+      const yp = k / xp;
+
+      document.getElementById("invKVal").textContent = fmtNum(k);
+      document.getElementById("invXVal").textContent = xp.toFixed(1);
+
+      const canvas = document.getElementById("invCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const lim = 7;
+      const toX = function (x) { return ((x + lim) / (2 * lim)) * W; };
+      const toY = function (y) { return H - ((y + lim) / (2 * lim)) * H; };
+
+      ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1;
+      for (let i = -6; i <= 6; i++) {
+        ctx.beginPath(); ctx.moveTo(toX(i), 0); ctx.lineTo(toX(i), H); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, toY(i)); ctx.lineTo(W, toY(i)); ctx.stroke();
+      }
+      ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0, toY(0)); ctx.lineTo(W, toY(0)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(toX(0), 0); ctx.lineTo(toX(0), H); ctx.stroke();
+
+      // 矩形与三角形面积
+      const rx = Math.min(toX(0), toX(xp)), ry = Math.min(toY(0), toY(yp));
+      const rw = Math.abs(toX(xp) - toX(0)), rh = Math.abs(toY(yp) - toY(0));
+      ctx.fillStyle = "rgba(16, 185, 129, 0.22)";
+      ctx.fillRect(rx, ry, rw, rh);
+      ctx.strokeStyle = "#059669"; ctx.lineWidth = 1.8;
+      ctx.strokeRect(rx, ry, rw, rh);
+
+      ctx.fillStyle = "rgba(37, 99, 235, 0.2)";
+      ctx.beginPath();
+      ctx.moveTo(toX(0), toY(0)); ctx.lineTo(toX(xp), toY(0)); ctx.lineTo(toX(xp), toY(yp));
+      ctx.closePath(); ctx.fill();
+
+      // 双曲线两支
+      ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 2.5;
+      [-1, 1].forEach(function (sign) {
+        ctx.beginPath();
+        let started = false;
+        for (let t = 0.25; t <= lim; t += 0.08) {
+          const x = sign * t, y = k / x;
+          if (Math.abs(y) > lim + 1) continue;
+          if (!started) { ctx.moveTo(toX(x), toY(y)); started = true; }
+          else ctx.lineTo(toX(x), toY(y));
+        }
+        ctx.stroke();
+      });
+
+      ctx.fillStyle = "#e11d48";
+      ctx.beginPath(); ctx.arc(toX(xp), toY(yp), 5.5, 0, Math.PI * 2); ctx.fill();
+
+      document.getElementById("invReadout").innerHTML =
+        '<div><strong>函数解析式：</strong><span class="font-mono font-bold text-emerald-800">y = ' + fmtNum(k) + ' / x</span></div>' +
+        '<div><strong>动点 P 坐标：</strong>(' + xp.toFixed(1) + ', ' + yp.toFixed(2) + ')</div>' +
+        '<div><strong>绿色矩形面积：</strong>|x| · |y| = |k| = <strong>' + Math.abs(k) + '</strong>（拖动 x 面积恒定不变）</div>' +
+        '<div><strong>蓝色直角三角形面积：</strong>½|k| = <strong>' + fmtNum(Math.abs(k) / 2) + '</strong></div>';
+    }
+    invKSlider.addEventListener("input", drawInverse);
+    invXSlider.addEventListener("input", drawInverse);
+
+    /* ==================== 7. 几何、圆与内切圆实验室 ==================== */
+    document.getElementById("geoSubTabs").addEventListener("click", function (e) {
+      const btn = e.target.closest("button[data-gtab]");
+      if (!btn) return;
+      const tab = btn.getAttribute("data-gtab");
+      document.querySelectorAll("#geoSubTabs button").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      ["incircle", "circleAngle", "pythag", "polygon"].forEach(function (k) {
+        document.getElementById("gtab-" + k).classList.toggle("hidden", k !== tab);
+      });
+      if (tab === "incircle") drawIncircle();
+      if (tab === "circleAngle") drawCircleAngle();
+      if (tab === "pythag") drawPythag();
+      if (tab === "polygon") drawPolygon();
+    });
+
+    // 7.1 直角三角形内切圆
+    const incASlider = document.getElementById("incASlider");
+    const incBSlider = document.getElementById("incBSlider");
+
+    function drawIncircle() {
+      const a = parseFloat(incASlider.value);
+      const b = parseFloat(incBSlider.value);
+      const c = Math.sqrt(a * a + b * b);
+      const r1 = (a + b - c) / 2;
+      const area = 0.5 * a * b;
+      const r2 = (2 * area) / (a + b + c);
+
+      document.getElementById("incAVal").textContent = fmtNum(a);
+      document.getElementById("incBVal").textContent = fmtNum(b);
+
+      const canvas = document.getElementById("incircleCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const pad = 55;
+      const scale = Math.min((W - 2 * pad) / b, (H - 2 * pad) / a);
+      const ox = pad + ((W - 2 * pad) - b * scale) / 2;
+      const oy = H - pad - ((H - 2 * pad) - a * scale) / 2;
+
+      const Cx = ox, Cy = oy;
+      const Bx = ox + b * scale, By = oy;
+      const Ax = ox, Ay = oy - a * scale;
+      const R = r1 * scale;
+
+      // 填充三角形
+      ctx.fillStyle = "#f8fafc";
+      ctx.beginPath(); ctx.moveTo(Cx, Cy); ctx.lineTo(Bx, By); ctx.lineTo(Ax, Ay); ctx.closePath(); ctx.fill();
+
+      // 内切圆
+      const Ix = Cx + R, Iy = Cy - R;
+      ctx.fillStyle = "rgba(251, 191, 36, 0.18)";
+      ctx.strokeStyle = "#d97706"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(Ix, Iy, R, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // 直角顶点边长为 r 的正方形虚线
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = "#d97706"; ctx.lineWidth = 1.5;
+      ctx.strokeRect(Cx, Cy - R, R, R);
+      ctx.restore();
+
+      // 切点坐标
+      const E_x = Cx, E_y = Cy - R; // AC上切点
+      const D_x = Cx + R, D_y = Cy; // BC上切点
+      // AB上切点 F：距 A 为 a - r
+      const fracA = (a - r1) / c;
+      const F_x = Ax + (Bx - Ax) * fracA;
+      const F_y = Ay + (By - Ay) * fracA;
+
+      // 三组等长切线分色高亮
+      ctx.lineWidth = 4; ctx.lineCap = "round";
+      // 橙色：r (CE, CD)
+      ctx.strokeStyle = "#f59e0b";
+      ctx.beginPath(); ctx.moveTo(Cx, Cy); ctx.lineTo(E_x, E_y); ctx.moveTo(Cx, Cy); ctx.lineTo(D_x, D_y); ctx.stroke();
+      // 蓝色：a-r (AE, AF)
+      ctx.strokeStyle = "#2563eb";
+      ctx.beginPath(); ctx.moveTo(Ax, Ay); ctx.lineTo(E_x, E_y); ctx.moveTo(Ax, Ay); ctx.lineTo(F_x, F_y); ctx.stroke();
+      // 绿色：b-r (BD, BF)
+      ctx.strokeStyle = "#10b981";
+      ctx.beginPath(); ctx.moveTo(Bx, By); ctx.lineTo(D_x, D_y); ctx.moveTo(Bx, By); ctx.lineTo(F_x, F_y); ctx.stroke();
+
+      // 圆心与标注
+      ctx.fillStyle = "#b45309";
+      ctx.beginPath(); ctx.arc(Ix, Iy, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.font = "600 12px Inter, sans-serif"; ctx.fillStyle = "#0f172a";
+      ctx.fillText("C(90°)", Cx - 34, Cy + 16);
+      ctx.fillText("A", Ax - 16, Ay - 4);
+      ctx.fillText("B", Bx + 8, By + 4);
+      ctx.fillStyle = "#b45309";
+      ctx.fillText("r", Cx + R / 2 - 4, Cy - R / 2 + 4);
+      ctx.fillStyle = "#1d4ed8";
+      ctx.fillText("a-r", Ax - 26, (Ay + E_y) / 2);
+      ctx.fillStyle = "#047857";
+      ctx.fillText("b-r", (Bx + D_x) / 2, By + 18);
+
+      document.getElementById("incircleReadout").innerHTML =
+        '<div><strong>三边长：</strong>a = ' + fmtNum(a) + '，b = ' + fmtNum(b) + '，斜边 c = √(a²+b²) = <strong>' + c.toFixed(3) + '</strong></div>' +
+        '<div><strong>专属切线公式：</strong>r = (a + b - c) / 2 = <strong class="text-amber-800">' + r1.toFixed(3) + '</strong></div>' +
+        '<div><strong>万能面积法验算：</strong>r = 2S / (a + b + c) = <strong class="text-emerald-700">' + r2.toFixed(3) + '</strong>（完全一致）</div>' +
+        '<div class="text-xs text-slate-600 pt-1 border-t border-amber-200/80">三组切线：橙色 = ' + r1.toFixed(2) + '，蓝色 = ' + (a - r1).toFixed(2) + '，绿色 = ' + (b - r1).toFixed(2) + '</div>';
+    }
+
+    incASlider.addEventListener("input", drawIncircle);
+    incBSlider.addEventListener("input", drawIncircle);
+    document.querySelectorAll(".incpreset-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const p = btn.getAttribute("data-incpreset").split(",");
+        incASlider.value = p[0]; incBSlider.value = p[1];
+        drawIncircle();
+      });
+    });
+
+    // 7.2 圆周角与圆心角
+    const caCentralSlider = document.getElementById("caCentralSlider");
+    const caPosSlider = document.getElementById("caPosSlider");
+
+    function drawCircleAngle() {
+      const central = parseFloat(caCentralSlider.value);
+      const posDeg = parseFloat(caPosSlider.value);
+      document.getElementById("caCentralVal").textContent = central + "°";
+      document.getElementById("caPosVal").textContent = posDeg + "°";
+
+      const canvas = document.getElementById("circleAngleCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const cx = W / 2, cy = H / 2, R = 135;
+      // A 和 B 对称放在下半圆，以 270° 为中线
+      const degA = 270 - central / 2;
+      const degB = 270 + central / 2;
+
+      const pt = function (deg) {
+        const rad = (deg * Math.PI) / 180;
+        return { x: cx + R * Math.cos(rad), y: cy - R * Math.sin(rad) };
+      };
+      const A = pt(degA), B = pt(degB), P = pt(posDeg);
+
+      // 判断 P 在劣弧 AB（degA < posDeg < degB）还是优弧
+      const onMinor = posDeg > degA && posDeg < degB;
+      const inscribed = onMinor ? 180 - central / 2 : central / 2;
+
+      // 圆
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+      // 高亮劣弧 AB
+      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, (-degB * Math.PI) / 180, (-degA * Math.PI) / 180);
+      ctx.stroke();
+
+      // 圆心角 OA, OB
+      ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(cx, cy); ctx.lineTo(B.x, B.y); ctx.stroke();
+
+      // 圆周角 PA, PB
+      ctx.strokeStyle = onMinor ? "#e11d48" : "#059669"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(P.x, P.y); ctx.lineTo(B.x, B.y); ctx.stroke();
+
+      // 点标注
+      function dot(p, color, lbl) {
+        ctx.fillStyle = color; ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#0f172a"; ctx.font = "600 13px Inter, sans-serif";
+        ctx.fillText(lbl, p.x + 8, p.y - 6);
+      }
+      dot({ x: cx, y: cy }, "#2563eb", "O");
+      dot(A, "#0f172a", "A");
+      dot(B, "#0f172a", "B");
+      dot(P, onMinor ? "#e11d48" : "#059669", "P");
+
+      document.getElementById("caReadout").innerHTML =
+        '<div><strong>当前状态：</strong>动点 P 位于 <strong class="' + (onMinor ? 'text-rose-600' : 'text-emerald-700') + '">' + (onMinor ? '劣弧 AB 上' : '优弧 AB 上') + '</strong></div>' +
+        '<div><strong>圆心角 ∠AOB：</strong>' + central + '°</div>' +
+        '<div><strong>圆周角 ∠APB：</strong><strong class="text-blue-700">' + fmtNum(inscribed) + '°</strong>（' + (onMinor ? '180° - ½∠AOB，与优弧圆周角互补' : '½∠AOB') + '）</div>';
+    }
+    caCentralSlider.addEventListener("input", drawCircleAngle);
+    caPosSlider.addEventListener("input", drawCircleAngle);
+
+    // 7.3 勾股与三角函数
+    const pyASlider = document.getElementById("pyASlider");
+    const pyBSlider = document.getElementById("pyBSlider");
+    function drawPythag() {
+      const a = parseFloat(pyASlider.value);
+      const b = parseFloat(pyBSlider.value);
+      const c = Math.sqrt(a * a + b * b);
+      document.getElementById("pyAVal").textContent = fmtNum(a);
+      document.getElementById("pyBVal").textContent = fmtNum(b);
+
+      const canvas = document.getElementById("pythagCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const scale = Math.min(180 / (a + b), 22);
+      const Cx = W * 0.36, Cy = H * 0.64;
+      const Ax = Cx, Ay = Cy - a * scale;
+      const Bx = Cx + b * scale, By = Cy;
+
+      // a^2 正方形（向左）
+      ctx.fillStyle = "rgba(37, 99, 235, 0.16)"; ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 1.8;
+      ctx.fillRect(Cx - a * scale, Ay, a * scale, a * scale);
+      ctx.strokeRect(Cx - a * scale, Ay, a * scale, a * scale);
+
+      // b^2 正方形（向下）
+      ctx.fillStyle = "rgba(16, 185, 129, 0.16)"; ctx.strokeStyle = "#10b981";
+      ctx.fillRect(Cx, Cy, b * scale, b * scale);
+      ctx.strokeRect(Cx, Cy, b * scale, b * scale);
+
+      // c^2 正方形（向外垂直于 AB）
+      const vx = Bx - Ax, vy = By - Ay;
+      const nx = vy, ny = -vx; // 向右上方外法向量
+      ctx.fillStyle = "rgba(245, 158, 11, 0.18)"; ctx.strokeStyle = "#d97706";
+      ctx.beginPath();
+      ctx.moveTo(Ax, Ay); ctx.lineTo(Bx, By);
+      ctx.lineTo(Bx + nx, By + ny); ctx.lineTo(Ax + nx, Ay + ny);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      // 主直角三角形
+      ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(Cx, Cy); ctx.lineTo(Bx, By); ctx.lineTo(Ax, Ay); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = "#1e3a8a"; ctx.font = "600 12px Inter, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("a²=" + fmtNum(a * a), Cx - (a * scale) / 2, Ay + (a * scale) / 2);
+      ctx.fillStyle = "#065f46";
+      ctx.fillText("b²=" + fmtNum(b * b), Cx + (b * scale) / 2, Cy + (b * scale) / 2);
+      ctx.fillStyle = "#92400e";
+      ctx.fillText("c²=" + fmtNum(c * c), (Ax + Bx) / 2 + nx / 2, (Ay + By) / 2 + ny / 2);
+
+      const angleA = (Math.atan2(a, b) * 180) / Math.PI;
+      document.getElementById("pyReadout").innerHTML =
+        '<div><strong>勾股验证：</strong>a² + b² = ' + fmtNum(a * a) + ' + ' + fmtNum(b * b) + ' = <strong>' + fmtNum(a * a + b * b) + '</strong> = c²（c = ' + c.toFixed(3) + '）</div>' +
+        '<div><strong>锐角 ∠B ≈ ' + angleA.toFixed(1) + '°：</strong>sin = ' + (a / c).toFixed(3) + '，cos = ' + (b / c).toFixed(3) + '，tan = ' + (a / b).toFixed(3) + '</div>' +
+        '<div><strong>斜边高 h = ab / c：</strong>' + ((a * b) / c).toFixed(3) + '</div>';
+    }
+    pyASlider.addEventListener("input", drawPythag);
+    pyBSlider.addEventListener("input", drawPythag);
+    document.querySelectorAll(".pypreset-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const p = btn.getAttribute("data-pypreset").split(",");
+        pyASlider.value = p[0]; pyBSlider.value = p[1];
+        drawPythag();
+      });
+    });
+
+    // 7.4 多边形分割
+    const polyNSlider = document.getElementById("polyNSlider");
+    function drawPolygon() {
+      const n = parseInt(polyNSlider.value, 10);
+      document.getElementById("polyNVal").textContent = n + " 边形";
+
+      const canvas = document.getElementById("polyCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const cx = W / 2, cy = H / 2, R = 140;
+      const pts = [];
+      for (let i = 0; i < n; i++) {
+        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        pts.push({ x: cx + R * Math.cos(ang), y: cy + R * Math.sin(ang) });
+      }
+
+      // 分割三角形交替着色
+      for (let i = 1; i < n - 1; i++) {
+        ctx.fillStyle = i % 2 === 1 ? "rgba(37, 99, 235, 0.14)" : "rgba(16, 185, 129, 0.14)";
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.lineTo(pts[i + 1].x, pts[i + 1].y);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // 顶点 0 出发的对角线
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 2;
+      for (let i = 2; i <= n - 2; i++) {
+        ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke();
+      }
+      ctx.restore();
+
+      // 外框
+      ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      pts.forEach(function (p, idx) {
+        if (idx === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      });
+      ctx.closePath(); ctx.stroke();
+
+      pts.forEach(function (p, idx) {
+        ctx.fillStyle = idx === 0 ? "#e11d48" : "#2563eb";
+        ctx.beginPath(); ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2); ctx.fill();
+      });
+
+      const sumAngle = (n - 2) * 180;
+      const totalDiag = (n * (n - 3)) / 2;
+      document.getElementById("polyReadout").innerHTML =
+        '<div><strong>单顶点对角线：</strong>n - 3 = <strong>' + (n - 3) + '</strong> 条 → 分成 <strong>' + (n - 2) + '</strong> 个三角形</div>' +
+        '<div><strong>内角和：</strong>(n - 2) × 180° = <strong class="text-blue-700">' + sumAngle + '°</strong>（正 ' + n + ' 边形每内角 ' + (sumAngle / n).toFixed(1) + '°）</div>' +
+        '<div><strong>总对角线条数：</strong>n(n - 3)/2 = <strong>' + totalDiag + '</strong> 条</div>' +
+        '<div><strong>外角和：</strong>恒为 <strong>360°</strong>（正 ' + n + ' 边形每外角 ' + (360 / n).toFixed(1) + '°）</div>';
+    }
+    polyNSlider.addEventListener("input", drawPolygon);
+
+    /* ==================== 8. 统计与概率实验室 ==================== */
+    const varInputs = Array.from(document.querySelectorAll(".var-input"));
+    function drawVariance() {
+      const vals = varInputs.map(function (el, i) {
+        const v = parseFloat(el.value);
+        document.getElementById("vx" + i).textContent = v;
+        return v;
+      });
+      const n = vals.length;
+      const mean = vals.reduce(function (s, v) { return s + v; }, 0) / n;
+      const variance = vals.reduce(function (s, v) { return s + (v - mean) * (v - mean); }, 0) / n;
+      const std = Math.sqrt(variance);
+      const range = Math.max.apply(null, vals) - Math.min.apply(null, vals);
+
+      const canvas = document.getElementById("varCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const padL = 36, padR = 20, padT = 20, padB = 30;
+      const toY = function (v) { return H - padB - ((v - 45) / 60) * (H - padT - padB); };
+
+      // 柱状图
+      const bw = 44;
+      const gap = (W - padL - padR - bw * n) / (n + 1);
+      vals.forEach(function (v, i) {
+        const x = padL + gap * (i + 1) + bw * i;
+        const y = toY(v);
+        ctx.fillStyle = Math.abs(v - mean) > 6 ? "rgba(244, 63, 94, 0.75)" : "rgba(37, 99, 235, 0.75)";
+        ctx.fillRect(x, y, bw, H - padB - y);
+        ctx.fillStyle = "#0f172a"; ctx.font = "600 11px Inter, sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(String(v), x + bw / 2, y - 6);
+        ctx.fillStyle = "#64748b";
+        ctx.fillText("x" + (i + 1), x + bw / 2, H - 12);
+      });
+
+      // 均值线
+      const my = toY(mean);
+      ctx.save();
+      ctx.setLineDash([6, 4]);
+      ctx.strokeStyle = "#059669"; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(padL, my); ctx.lineTo(W - padR, my); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = "#059669"; ctx.font = "700 11px Inter, sans-serif"; ctx.textAlign = "left";
+      ctx.fillText("均值 x̄ = " + mean.toFixed(1), padL + 4, my - 6);
+
+      document.getElementById("varReadout").innerHTML =
+        '<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><div class="text-[11px] text-slate-500">平均数 x̄</div><div class="font-bold text-slate-800">' + mean.toFixed(2) + '</div></div>' +
+        '<div class="p-2.5 rounded-xl bg-blue-50 border border-blue-100"><div class="text-[11px] text-blue-600">方差 s²</div><div class="font-bold text-blue-800">' + variance.toFixed(2) + '</div></div>' +
+        '<div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-100"><div class="text-[11px] text-indigo-600">标准差 s</div><div class="font-bold text-indigo-800">' + std.toFixed(2) + '</div></div>' +
+        '<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-100"><div class="text-[11px] text-amber-700">极差</div><div class="font-bold text-amber-900">' + range + '</div></div>';
+    }
+
+    varInputs.forEach(function (inp) { inp.addEventListener("input", drawVariance); });
+    document.getElementById("varStableBtn").addEventListener("click", function () {
+      [80, 81, 79, 80, 80].forEach(function (v, i) { varInputs[i].value = String(v); });
+      drawVariance();
+    });
+    document.getElementById("varSpreadBtn").addEventListener("click", function () {
+      [55, 98, 62, 95, 90].forEach(function (v, i) { varInputs[i].value = String(v); });
+      drawVariance();
+    });
+
+    // 概率模拟器
+    const probState = { total: 0, hits: 0, history: [] };
+    const probModeSelect = document.getElementById("probModeSelect");
+
+    function getTargetProb() {
+      return probModeSelect.value === "coin" ? 0.5 : 1 / 6;
+    }
+
+    function runProbTrials(count) {
+      const p = getTargetProb();
+      const step = Math.max(1, Math.floor(count / 40));
+      for (let i = 1; i <= count; i++) {
+        probState.total += 1;
+        if (Math.random() < p) probState.hits += 1;
+        if (i % step === 0 || i === count) {
+          probState.history.push(probState.hits / probState.total);
+        }
+      }
+      if (probState.history.length > 200) {
+        probState.history = probState.history.slice(-200);
+      }
+      drawProbChart();
+    }
+
+    function drawProbChart() {
+      const p = getTargetProb();
+      const canvas = document.getElementById("probCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const padL = 42, padR = 16, padT = 18, padB = 26;
+      const toY = function (v) { return H - padB - v * (H - padT - padB); };
+
+      // 背景刻度
+      ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1;
+      [0, 0.25, 0.5, 0.75, 1].forEach(function (tick) {
+        const y = toY(tick);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+        ctx.fillStyle = "#64748b"; ctx.font = "11px Inter, sans-serif"; ctx.textAlign = "right";
+        ctx.fillText(tick.toFixed(2), padL - 6, y + 3);
+      });
+
+      // 理论概率线
+      const ty = toY(p);
+      ctx.save();
+      ctx.setLineDash([6, 4]);
+      ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(padL, ty); ctx.lineTo(W - padR, ty); ctx.stroke();
+      ctx.restore();
+
+      // 收敛折线
+      const hist = probState.history;
+      if (hist.length > 0) {
+        ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        hist.forEach(function (val, idx) {
+          const x = padL + (hist.length === 1 ? (W - padL - padR) / 2 : (idx / (hist.length - 1)) * (W - padL - padR));
+          const y = toY(val);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = "#94a3b8"; ctx.font = "13px Inter, sans-serif"; ctx.textAlign = "center";
+        ctx.fillText("点击下方按钮开始模拟试验", W / 2, H / 2);
+      }
+
+      const freq = probState.total > 0 ? (probState.hits / probState.total).toFixed(4) : "—";
+      document.getElementById("probReadout").innerHTML =
+        '<span>总试验次数：<strong>' + probState.total + '</strong></span>' +
+        '<span>命中次数：<strong>' + probState.hits + '</strong></span>' +
+        '<span>当前频率：<strong class="text-blue-700">' + freq + '</strong></span>' +
+        '<span>理论概率：<strong class="text-rose-600">' + p.toFixed(4) + '</strong></span>';
+    }
+
+    document.querySelectorAll(".prob-run-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        runProbTrials(parseInt(btn.getAttribute("data-trials"), 10));
+      });
+    });
+    function resetProb() {
+      probState.total = 0; probState.hits = 0; probState.history = [];
+      drawProbChart();
+    }
+    document.getElementById("probResetBtn").addEventListener("click", resetProb);
+    probModeSelect.addEventListener("change", resetProb);
+
+    /* ==================== 9. 初始化 ==================== */
+    renderFormulaCards();
+    // KaTeX 使用 defer 加载，window load 时再刷新一次公式渲染确保 100% 排版成功
+    window.addEventListener("load", function () {
+      renderFormulaCards();
+    });
+  })();
+  </script>
+</body>
+</html>
