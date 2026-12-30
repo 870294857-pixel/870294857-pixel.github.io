@@ -88,6 +88,43 @@
       + '</svg>';
   }
 
+  function svgSquirrel() {
+    return '<svg viewBox="0 0 220 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">'
+      + '<ellipse cx="110" cy="198" rx="54" ry="11" fill="rgba(74,53,37,0.14)"/>'
+      + '<path d="M148 158 Q206 118 190 70 Q168 48 152 84 Q166 116 138 152 Z" fill="#c98042" stroke="#4a3525" stroke-width="5" stroke-linejoin="round"/>'
+      + '<ellipse cx="110" cy="158" rx="48" ry="38" fill="#d99252" stroke="#4a3525" stroke-width="5"/>'
+      + '<rect x="78" y="138" width="64" height="50" rx="14" fill="#67d5b5" stroke="#4a3525" stroke-width="4"/>'
+      + '<circle cx="110" cy="108" r="52" fill="#d99252" stroke="#4a3525" stroke-width="5"/>'
+      + '<ellipse cx="110" cy="122" rx="30" ry="22" fill="#fff0dc"/>'
+      + '<circle cx="88" cy="102" r="8" fill="#4a3525"/><circle cx="85" cy="99" r="3" fill="#fff"/>'
+      + '<circle cx="132" cy="102" r="8" fill="#4a3525"/><circle cx="129" cy="99" r="3" fill="#fff"/>'
+      + '<ellipse cx="110" cy="116" rx="7" ry="5" fill="#4a3525"/>'
+      + '<path d="M98 126 Q110 137 122 126" fill="none" stroke="#4a3525" stroke-width="4" stroke-linecap="round"/>'
+      + '<path d="M62 72 Q110 26 158 72 Z" fill="#ffd85d" stroke="#4a3525" stroke-width="5"/>'
+      + '<circle cx="94" cy="64" r="12" fill="#b5e7ff" stroke="#4a3525" stroke-width="4"/>'
+      + '<circle cx="126" cy="64" r="12" fill="#b5e7ff" stroke="#4a3525" stroke-width="4"/>'
+      + '</svg>';
+  }
+
+  function svgDragon() {
+    return '<svg viewBox="0 0 220 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">'
+      + '<ellipse cx="110" cy="198" rx="54" ry="11" fill="rgba(74,53,37,0.14)"/>'
+      + '<polygon points="48,136 22,110 56,102" fill="#ffe583" stroke="#4a3525" stroke-width="4" stroke-linejoin="round"/>'
+      + '<polygon points="172,136 198,110 164,102" fill="#ffe583" stroke="#4a3525" stroke-width="4" stroke-linejoin="round"/>'
+      + '<ellipse cx="110" cy="158" rx="50" ry="38" fill="#67d5b5" stroke="#4a3525" stroke-width="5"/>'
+      + '<ellipse cx="110" cy="166" rx="30" ry="26" fill="#fff6d6"/>'
+      + '<circle cx="110" cy="108" r="52" fill="#67d5b5" stroke="#4a3525" stroke-width="5"/>'
+      + '<polygon points="78,66 72,38 96,58" fill="#ffd85d" stroke="#4a3525" stroke-width="4" stroke-linejoin="round"/>'
+      + '<polygon points="142,66 148,38 124,58" fill="#ffd85d" stroke="#4a3525" stroke-width="4" stroke-linejoin="round"/>'
+      + '<circle cx="88" cy="100" r="9" fill="#4a3525"/><circle cx="85" cy="96" r="3" fill="#fff"/>'
+      + '<circle cx="132" cy="100" r="9" fill="#4a3525"/><circle cx="129" cy="96" r="3" fill="#fff"/>'
+      + '<circle cx="72" cy="118" r="9" fill="#ff9ec4" opacity="0.65"/>'
+      + '<circle cx="148" cy="118" r="9" fill="#ff9ec4" opacity="0.65"/>'
+      + '<path d="M96 122 Q110 136 124 122" fill="none" stroke="#4a3525" stroke-width="4" stroke-linecap="round"/>'
+      + '<path d="M74 62 Q110 34 146 62 Z" fill="#e9e0ff" stroke="#4a3525" stroke-width="4"/>'
+      + '</svg>';
+  }
+
   // 生成带自动 SVG 兜底的角色元素
   function createSprite(name, extraClass) {
     var wrap = document.createElement('div');
@@ -97,13 +134,17 @@
       fox_cheer: 'assets/img/fox_cheer.png',
       fox_think: 'assets/img/fox_think.png',
       boss_owl: 'assets/img/boss_owl.png',
-      boss_bear: 'assets/img/boss_bear.png'
+      boss_bear: 'assets/img/boss_bear.png',
+      boss_squirrel: 'assets/img/boss_squirrel.png',
+      boss_dragon: 'assets/img/boss_dragon.png'
     };
     var fallback = function () {
       if (name === 'fox_cheer') return svgFox('cheer');
       if (name === 'fox_think') return svgFox('think');
       if (name === 'boss_owl') return svgOwl();
       if (name === 'boss_bear') return svgBear();
+      if (name === 'boss_squirrel') return svgSquirrel();
+      if (name === 'boss_dragon') return svgDragon();
       return svgFox('idle');
     };
     var src = fileMap[name];
@@ -126,7 +167,9 @@
       home: { file: 'assets/img/bg_home.jpg', cls: 'bg-home-fallback' },
       map: { file: 'assets/img/bg_map.jpg', cls: 'bg-map-fallback' },
       clock: { file: 'assets/img/bg_clock.jpg', cls: 'bg-clock-fallback' },
-      market: { file: 'assets/img/bg_market.jpg', cls: 'bg-market-fallback' }
+      market: { file: 'assets/img/bg_market.jpg', cls: 'bg-market-fallback' },
+      workshop: { file: 'assets/img/bg_workshop.jpg', cls: 'bg-workshop-fallback' },
+      castle: { file: 'assets/img/bg_castle.jpg', cls: 'bg-castle-fallback' }
     };
     var info = map[kind] || map.home;
     screen.classList.add(info.cls);

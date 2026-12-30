@@ -990,6 +990,1289 @@
     };
   }
 
+  // ---------------- 乘除工坊（第二版） ----------------
+  // 第1关：整十整百闪电算
+  function genWorkshop1(tier, rng) {
+    rng = rng || Math.random;
+    if (tier === 1) {
+      if (randInt(rng, 0, 1) === 0) {
+        var base = pick(rng, [20, 30, 40, 50, 60, 70, 80, 90, 200, 300, 400]);
+        var mult = randInt(rng, 2, 9);
+        var ans = base * mult;
+        return {
+          id: 'workshop-1',
+          tag: '整十整百乘除',
+          mode: 'input',
+          inputKind: 'int',
+          tier: tier,
+          prompt: '闪电口算：' + base + ' × ' + mult + ' = ?',
+          answer: String(ans),
+          hint: '先遮住末尾的 0：' + (base >= 100 ? (base / 100) : (base / 10)) + ' × ' + mult + ' = ' + (base >= 100 ? (ans / 100) : (ans / 10)) + '，再把遮住的 ' + (base >= 100 ? '2' : '1') + ' 个 0 补回去，得 ' + ans + '！'
+        };
+      } else {
+        var d = randInt(rng, 2, 9);
+        var q = pick(rng, [10, 20, 30, 40, 50, 60, 70, 80, 90]);
+        var dividend = d * q;
+        return {
+          id: 'workshop-1',
+          tag: '整十整百乘除',
+          mode: 'input',
+          inputKind: 'int',
+          tier: tier,
+          prompt: '闪电口算：' + dividend + ' ÷ ' + d + ' = ?',
+          answer: String(q),
+          hint: '先算 ' + (dividend / 10) + ' ÷ ' + d + ' = ' + (q / 10) + '，再在后面补 1 个 0，就是 ' + q + '！'
+        };
+      }
+    } else if (tier === 2) {
+      if (randInt(rng, 0, 1) === 0) {
+        var isZeroTrick = randInt(rng, 0, 2) === 0;
+        var b2 = isZeroTrick ? pick(rng, [50, 250, 500, 40, 60, 80]) : (randInt(rng, 1, 9) * 100);
+        var m2 = isZeroTrick ? pick(rng, [2, 4, 6, 8]) : randInt(rng, 2, 9);
+        var ans2 = b2 * m2;
+        var zCnt = b2 % 100 === 0 ? 2 : 1;
+        return {
+          id: 'workshop-1',
+          tag: '整十整百乘除',
+          mode: 'input',
+          inputKind: 'int',
+          tier: tier,
+          prompt: '注意末尾有几个 0：' + b2 + ' × ' + m2 + ' = ?',
+          answer: String(ans2),
+          hint: '先算 ' + (b2 / Math.pow(10, zCnt)) + ' × ' + m2 + ' = ' + (ans2 / Math.pow(10, zCnt)) + '，再补上 ' + zCnt + ' 个 0，注意结果是 ' + ans2 + ' 哦！'
+        };
+      } else {
+        var d2 = randInt(rng, 2, 9);
+        var q2 = pick(rng, [20, 30, 40, 50, 60, 70, 80, 90, 100]);
+        var div2 = d2 * q2;
+        return {
+          id: 'workshop-1',
+          tag: '整十整百乘除',
+          mode: 'input',
+          inputKind: 'int',
+          tier: tier,
+          prompt: '闪电口算：' + div2 + ' ÷ ' + d2 + ' = ?',
+          answer: String(q2),
+          hint: '想乘法口诀：' + d2 + ' × ' + (q2 / 10) + ' = ' + (div2 / 10) + '，再补 1 个 0，所以是 ' + q2 + '！'
+        };
+      }
+    } else {
+      if (randInt(rng, 0, 1) === 0) {
+        var k = randInt(rng, 2, 9);
+        var x = pick(rng, [20, 30, 40, 50, 60, 70, 80, 90, 200, 300]);
+        var prod = x * k;
+        return {
+          id: 'workshop-1',
+          tag: '整十整百乘除',
+          mode: 'input',
+          inputKind: 'int',
+          tier: tier,
+          prompt: '括号里该填几？(  ) × ' + k + ' = ' + prod,
+          answer: String(x),
+          hint: '乘法反过来用除法：' + prod + ' ÷ ' + k + ' = ' + x + '！'
+        };
+      } else {
+        var f1 = pick(rng, [20, 30, 40, 50, 60, 70, 80]);
+        var f2 = randInt(rng, 2, 7);
+        var extra = pick(rng, [40, 60, 80, 100, 120, 150, 200]);
+        var total = f1 * f2 + extra;
+        return {
+          id: 'workshop-1',
+          tag: '整十整百乘除',
+          mode: 'input',
+          inputKind: 'int',
+          tier: tier,
+          prompt: '乘加闪电算：' + f1 + ' × ' + f2 + ' + ' + extra + ' = ?',
+          answer: String(total),
+          hint: '先算乘法：' + f1 + ' × ' + f2 + ' = ' + (f1 * f2) + '，再加上 ' + extra + ' = ' + total + '！'
+        };
+      }
+    }
+  }
+
+  // 第2关：点子图拆分器（两位数乘一位数）
+  function genWorkshop2(tier, rng) {
+    rng = rng || Math.random;
+    var a, b;
+    if (tier === 1) {
+      var pairs1 = [];
+      for (var t1 = 11; t1 <= 24; t1++) {
+        if (t1 % 10 === 0) continue;
+        for (var m1 = 2; m1 <= 4; m1++) {
+          if ((t1 % 10) * m1 < 10) pairs1.push([t1, m1]);
+        }
+      }
+      var p1 = pick(rng, pairs1);
+      a = p1[0]; b = p1[1];
+    } else if (tier === 2) {
+      var pairs2 = [];
+      for (var t2 = 13; t2 <= 39; t2++) {
+        if (t2 % 10 === 0) continue;
+        for (var m2 = 3; m2 <= 6; m2++) {
+          if ((t2 % 10) * m2 >= 10) pairs2.push([t2, m2]);
+        }
+      }
+      var p2 = pick(rng, pairs2);
+      a = p2[0]; b = p2[1];
+    } else {
+      a = randInt(rng, 34, 89);
+      if (a % 10 === 0) a += 3;
+      b = randInt(rng, 4, 8);
+    }
+    var tens = Math.floor(a / 10) * 10;
+    var ones = a % 10;
+    var part1 = tens * b;
+    var part2 = ones * b;
+    var total = a * b;
+    return {
+      id: 'workshop-2',
+      tag: '两位数乘一位数',
+      mode: 'dot-split',
+      tier: tier,
+      a: a,
+      b: b,
+      tens: tens,
+      ones: ones,
+      part1: part1,
+      part2: part2,
+      visual: (a <= 25 && b <= 5) ? 'dots' : 'area',
+      prompt: '把 ' + a + ' 拆成 ' + tens + ' 和 ' + ones + '，分步算出 ' + a + ' × ' + b + '！',
+      answer: { part1: part1, part2: part2, total: total },
+      hint: '先算整十：' + tens + ' × ' + b + ' = ' + part1 + '；再算个位：' + ones + ' × ' + b + ' = ' + part2 + '；最后相加：' + part1 + ' + ' + part2 + ' = ' + total + '！'
+    };
+  }
+
+  // 第3关：糖果分装机（两位数除以一位数）
+  function genWorkshop3(tier, rng) {
+    rng = rng || Math.random;
+    if (tier === 1) {
+      var list1 = [];
+      for (var d = 2; d <= 4; d++) {
+        for (var qt = 1; qt <= 4; qt++) {
+          for (var qo = 1; qo <= 4; qo++) {
+            var num = (qt * d) * 10 + (qo * d);
+            if (num >= 24 && num <= 99 && (qt * d) < 10 && (qo * d) < 10) {
+              list1.push([num, d, qt * 10 + qo]);
+            }
+          }
+        }
+      }
+      var it1 = pick(rng, list1);
+      var tPart = Math.floor(it1[0] / 10) * 10;
+      var oPart = it1[0] % 10;
+      return {
+        id: 'workshop-3',
+        tag: '两位数除以一位数',
+        mode: 'input',
+        inputKind: 'int',
+        inputSuffix: '颗',
+        tier: tier,
+        prompt: '糖果机有 ' + it1[0] + ' 颗糖，平均装进 ' + it1[1] + ' 个罐子，每罐装几颗？',
+        answer: String(it1[2]),
+        hint: '把 ' + it1[0] + ' 拆成 ' + tPart + ' + ' + oPart + '：' + tPart + '÷' + it1[1] + '=' + (tPart / it1[1]) + '，' + oPart + '÷' + it1[1] + '=' + (oPart / it1[1]) + '，合起来是 ' + it1[2] + ' 颗！'
+      };
+    } else if (tier === 2) {
+      var pairs2 = [
+        [72, 3], [56, 4], [96, 4], [84, 6], [65, 5], [75, 3], [52, 4], [78, 6],
+        [92, 4], [85, 5], [90, 6], [76, 4], [54, 3], [98, 7], [96, 6], [72, 4]
+      ];
+      var p2 = pick(rng, pairs2);
+      var n2 = p2[0], d2 = p2[1], q2 = n2 / d2;
+      var bigTens = Math.floor(q2 / 10) * 10 * d2;
+      var rem = n2 - bigTens;
+      return {
+        id: 'workshop-3',
+        tag: '两位数除以一位数',
+        mode: 'input',
+        inputKind: 'int',
+        inputSuffix: '袋',
+        tier: tier,
+        prompt: '工坊做了 ' + n2 + ' 块奶糖，每 ' + d2 + ' 块装一袋，一共可以装几袋？',
+        answer: String(q2),
+        hint: '拆成好除的两部分：' + n2 + ' = ' + bigTens + ' + ' + rem + '；' + bigTens + '÷' + d2 + '=' + (bigTens / d2) + '，' + rem + '÷' + d2 + '=' + (rem / d2) + '，合起来 ' + q2 + ' 袋！'
+      };
+    } else {
+      if (randInt(rng, 0, 1) === 0) {
+        var cmp = pick(rng, [
+          { a: 84, da: 4, b: 96, db: 6 },
+          { a: 72, da: 3, b: 68, db: 4 },
+          { a: 96, da: 4, b: 85, db: 5 },
+          { a: 78, da: 3, b: 84, db: 6 },
+          { a: 92, da: 4, b: 75, db: 5 }
+        ]);
+        var qa = cmp.a / cmp.da;
+        var qb = cmp.b / cmp.db;
+        var diff = Math.abs(qa - qb);
+        return {
+          id: 'workshop-3',
+          tag: '两位数除以一位数',
+          mode: 'input',
+          inputKind: 'int',
+          inputSuffix: '盒',
+          tier: tier,
+          prompt: '橙橙做了 ' + cmp.a + ' 颗糖，每 ' + cmp.da + ' 颗装一盒；小熊做了 ' + cmp.b + ' 颗糖，每 ' + cmp.db + ' 颗装一盒。谁装的多，多几盒？',
+          answer: String(diff),
+          hint: '橙橙装 ' + cmp.a + '÷' + cmp.da + '=' + qa + ' 盒，小熊装 ' + cmp.b + '÷' + cmp.db + '=' + qb + ' 盒，相差 ' + diff + ' 盒！'
+        };
+      } else {
+        var d3 = pick(rng, [3, 4, 5, 6]);
+        var bags = randInt(rng, 12, 22);
+        var eaten = randInt(rng, 6, 18);
+        var total3 = d3 * bags + eaten;
+        if (total3 > 99) {
+          bags = Math.floor((96 - eaten) / d3);
+          total3 = d3 * bags + eaten;
+        }
+        return {
+          id: 'workshop-3',
+          tag: '两位数除以一位数',
+          mode: 'input',
+          inputKind: 'int',
+          inputSuffix: '袋',
+          tier: tier,
+          prompt: '工坊有 ' + total3 + ' 颗软糖，先分给小伙伴 ' + eaten + ' 颗，剩下的每 ' + d3 + ' 颗装一袋，还能装几袋？',
+          answer: String(bags),
+          hint: '先算剩下：' + total3 + ' − ' + eaten + ' = ' + (total3 - eaten) + ' 颗；再分装：' + (total3 - eaten) + ' ÷ ' + d3 + ' = ' + bags + ' 袋！'
+        };
+      }
+    }
+  }
+
+  // 第4关：长度测量尺（测量二：毫米/厘米/分米/米/千米）
+  var LENGTH_ITEMS = [
+    { q: '一枚 1 元硬币的厚度大约是 2（  ）', a: '毫米', emoji: '🪙' },
+    { q: '一根全新铅笔的长度大约是 18（  ）', a: '厘米', emoji: '✏️' },
+    { q: '一张课桌的高度大约是 7（  ）', a: '分米', emoji: '🪑' },
+    { q: '一间教室的长度大约是 8（  ）', a: '米', emoji: '🏫' },
+    { q: '高铁每小时行驶大约 300（  ）', a: '千米', emoji: '🚄' },
+    { q: '一张银行卡的厚度大约是 1（  ）', a: '毫米', emoji: '💳' },
+    { q: '橡皮擦的长度大约是 4（  ）', a: '厘米', emoji: '🧽' },
+    { q: '一把小学生的直尺长约 2（  ）', a: '分米', emoji: '📏' },
+    { q: '一棵大杨树的高度大约是 10（  ）', a: '米', emoji: '🌳' },
+    { q: '马拉松比赛全程大约 42（  ）', a: '千米', emoji: '🏃' },
+    { q: '一支水彩笔的笔帽大约长 3（  ）', a: '厘米', emoji: '🖍️' },
+    { q: '数学书的厚度大约是 8（  ）', a: '毫米', emoji: '📘' },
+    { q: '小学生一步的长度大约是 5（  ）', a: '分米', emoji: '👣' },
+    { q: '操场一圈标准跑道长 400（  ）', a: '米', emoji: '🏟️' },
+    { q: '两个城市之间的公路长约 120（  ）', a: '千米', emoji: '🛣️' }
+  ];
+  var LENGTH_UNITS = ['毫米', '厘米', '分米', '米', '千米'];
+
+  function genWorkshop4(tier, rng) {
+    rng = rng || Math.random;
+    if (tier === 1) {
+      var item = pick(rng, LENGTH_ITEMS);
+      return {
+        id: 'workshop-4',
+        tag: '长度单位与换算',
+        mode: 'choice',
+        tier: tier,
+        prompt: item.emoji + ' 选出最合适的长度单位：' + item.q,
+        choices: uniqueChoices(rng, item.a, LENGTH_UNITS, 4),
+        answer: item.a,
+        hint: '记住长度家族：1千米=1000米，1米=10分米，1分米=10厘米，1厘米=10毫米。比比看哪个最符合生活常识！'
+      };
+    } else if (tier === 2) {
+      var sub = randInt(rng, 0, 4);
+      if (sub === 0) {
+        var dm = randInt(rng, 2, 9);
+        return {
+          id: 'workshop-4',
+          tag: '长度单位与换算',
+          mode: 'input',
+          inputKind: 'int',
+          inputSuffix: '厘米',
+          tier: tier,
+          prompt: dm + ' 分米 = (  ) 厘米',
+          answer: String(dm * 10),
+          hint: '1 分米 = 10 厘米，所以 ' + dm + ' 分米 = ' + (dm * 10) + ' 厘米！'
+        };
+      } else if (sub === 1) {
+        var cm = randInt(rng, 2, 9);
+        return {
+          id: 'workshop-4',
+          tag: '长度单位与换算',
+          mode: 'input',
+          inputKind: 'int',
+          inputSuffix: '毫米',
+          tier: tier,
+          prompt: cm + ' 厘米 = (  ) 毫米',
+          answer: String(cm * 10),
+          hint: '1 厘米 = 10 毫米，所以 ' + cm + ' 厘米 = ' + (cm * 10) + ' 毫米！'
+        };
+      } else if (sub === 2) {
+        var km = randInt(rng, 2, 9);
+        return {
+          id: 'workshop-4',
+          tag: '长度单位与换算',
+          mode: 'input',
+          inputKind: 'int',
+          inputSuffix: '米',
+          tier: tier,
+          prompt: km + ' 千米 = (  ) 米',
+          answer: String(km * 1000),
+          hint: '1 千米 = 1000 米，所以 ' + km + ' 千米 = ' + (km * 1000) + ' 米！'
+        };
+      } else if (sub === 3) {
+        var m = randInt(rng, 1, 6), d = randInt(rng, 2, 9);
+        return {
+          id: 'workshop-4',
+          tag: '长度单位与换算',
+          mode: 'input',
+          inputKind: 'int',
+          inputSuffix: '分米',
+          tier: tier,
+          prompt: m + ' 米 ' + d + ' 分米 = (  ) 分米',
+          answer: String(m * 10 + d),
+          hint: m + ' 米 = ' + (m * 10) + ' 分米，加上 ' + d + ' 分米，共 ' + (m * 10 + d) + ' 分米！'
+        };
+      } else {
+        var cm5 = randInt(rng, 2, 8), mm5 = randInt(rng, 2, 9);
+        return {
+          id: 'workshop-4',
+          tag: '长度单位与换算',
+          mode: 'input',
+          inputKind: 'int',
+          inputSuffix: '毫米',
+          tier: tier,
+          prompt: cm5 + ' 厘米 ' + mm5 + ' 毫米 = (  ) 毫米',
+          answer: String(cm5 * 10 + mm5),
+          hint: cm5 + ' 厘米 = ' + (cm5 * 10) + ' 毫米，加上 ' + mm5 + ' 毫米，共 ' + (cm5 * 10 + mm5) + ' 毫米！'
+        };
+      }
+    } else {
+      var mode3 = randInt(rng, 0, 2);
+      if (mode3 === 0) {
+        var km3 = randInt(rng, 1, 3);
+        var subM = randInt(rng, 15, 75) * 10;
+        var ansM = km3 * 1000 - subM;
+        return {
+          id: 'workshop-4',
+          tag: '长度单位与换算',
+          mode: 'input',
+          inputKind: 'int',
+          inputSuffix: '米',
+          tier: tier,
+          prompt: km3 + ' 千米 − ' + subM + ' 米 = (  ) 米',
+          answer: String(ansM),
+          hint: '先统一单位：' + km3 + ' 千米 = ' + (km3 * 1000) + ' 米，再算 ' + (km3 * 1000) + ' − ' + subM + ' = ' + ansM + ' 米！'
+        };
+      } else if (mode3 === 1) {
+        var dm3 = randInt(rng, 2, 7);
+        var addCm = randInt(rng, 12, 48);
+        var ansCm = dm3 * 10 + addCm;
+        return {
+          id: 'workshop-4',
+          tag: '长度单位与换算',
+          mode: 'input',
+          inputKind: 'int',
+          inputSuffix: '厘米',
+          tier: tier,
+          prompt: dm3 + ' 分米 + ' + addCm + ' 厘米 = (  ) 厘米',
+          answer: String(ansCm),
+          hint: dm3 + ' 分米 = ' + (dm3 * 10) + ' 厘米，加上 ' + addCm + ' 厘米 = ' + ansCm + ' 厘米！'
+        };
+      } else {
+        var m3 = randInt(rng, 2, 6);
+        var subDm = randInt(rng, 4, 15);
+        var ansDm = m3 * 10 - subDm;
+        return {
+          id: 'workshop-4',
+          tag: '长度单位与换算',
+          mode: 'input',
+          inputKind: 'int',
+          inputSuffix: '分米',
+          tier: tier,
+          prompt: m3 + ' 米 − ' + subDm + ' 分米 = (  ) 分米',
+          answer: String(ansDm),
+          hint: m3 + ' 米 = ' + (m3 * 10) + ' 分米，减去 ' + subDm + ' 分米 = ' + ansDm + ' 分米！'
+        };
+      }
+    }
+  }
+
+  // 第5关：乘除应用大挑战
+  function genWorkshop5(tier, rng) {
+    rng = rng || Math.random;
+    if (tier === 1) {
+      var a1 = randInt(rng, 12, 24);
+      var b1 = randInt(rng, 3, 5);
+      return {
+        id: 'workshop-5',
+        tag: '乘除综合应用',
+        mode: 'input',
+        inputKind: 'int',
+        inputSuffix: '个',
+        tier: tier,
+        prompt: '每个零件盒装 ' + a1 + ' 个齿轮，松鼠工程师买了 ' + b1 + ' 盒，一共有多少个齿轮？',
+        answer: String(a1 * b1),
+        hint: '用乘法：' + a1 + ' × ' + b1 + ' = ' + (Math.floor(a1 / 10) * 10 * b1) + ' + ' + ((a1 % 10) * b1) + ' = ' + (a1 * b1) + ' 个！'
+      };
+    } else if (tier === 2) {
+      var base = randInt(rng, 12, 28);
+      var mult = randInt(rng, 2, 4);
+      var isSum = randInt(rng, 0, 1) === 0;
+      var big = base * mult;
+      var ans = isSum ? base + big : big - base;
+      return {
+        id: 'workshop-5',
+        tag: '乘除综合应用',
+        mode: 'input',
+        inputKind: 'int',
+        inputSuffix: '个',
+        tier: tier,
+        prompt: '小兔做了 ' + base + ' 个纸风车，小鹿做的数量是小兔的 ' + mult + ' 倍。' + (isSum ? '它俩一共做了多少个？' : '小鹿比小兔多做了多少个？'),
+        answer: String(ans),
+        hint: '先算小鹿：' + base + ' × ' + mult + ' = ' + big + ' 个，再' + (isSum ? ('加小兔 ' + base + ' 个得 ' + ans) : ('减小兔 ' + base + ' 个得 ' + ans)) + ' 个！'
+      };
+    } else {
+      var n = randInt(rng, 3, 5);
+      var unit = randInt(rng, 12, 24);
+      var costN = n * unit;
+      var target = n + randInt(rng, 2, 4);
+      var ansT = unit * target;
+      return {
+        id: 'workshop-5',
+        tag: '乘除综合应用',
+        mode: 'input',
+        inputKind: 'int',
+        inputSuffix: '元',
+        tier: tier,
+        prompt: '买 ' + n + ' 盒彩笔花了 ' + costN + ' 元，照这样计算，买 ' + target + ' 盒彩笔需要多少元？',
+        answer: String(ansT),
+        hint: '归一问题先求 1 盒：' + costN + ' ÷ ' + n + ' = ' + unit + ' 元；再求 ' + target + ' 盒：' + unit + ' × ' + target + ' = ' + ansT + ' 元！'
+      };
+    }
+  }
+
+  // 第6关：穿搭搭配大师（搭配中的学问）
+  var OUTFIT_HATS = [{ emoji: '🧢', name: '鸭舌帽' }, { emoji: '👒', name: '草帽' }, { emoji: '🎩', name: '小礼帽' }, { emoji: '👑', name: '皇冠' }];
+  var OUTFIT_TOPS = [{ emoji: '👕', name: 'T恤' }, { emoji: '👚', name: '衬衫' }, { emoji: '🧥', name: '外套' }, { emoji: '🦺', name: '马甲' }, { emoji: '🥼', name: '实验袍' }];
+  var OUTFIT_BOTTOMS = [{ emoji: '👖', name: '长裤' }, { emoji: '🩳', name: '短裤' }, { emoji: '👗', name: '背带裙' }, { emoji: '🩱', name: '运动裤' }, { emoji: '🥾', name: '工装裤' }];
+
+  function genWorkshop6(tier, rng) {
+    rng = rng || Math.random;
+    if (tier === 1) {
+      var cTop = randInt(rng, 2, 4);
+      var cBot = randInt(rng, 2, 4);
+      var ans1 = cTop * cBot;
+      return {
+        id: 'workshop-6',
+        tag: '搭配中的学问',
+        mode: 'outfit-match',
+        tier: tier,
+        reverse: false,
+        banned: 0,
+        groups: [
+          { label: '上衣', items: OUTFIT_TOPS.slice(0, cTop) },
+          { label: '下装', items: OUTFIT_BOTTOMS.slice(0, cBot) }
+        ],
+        prompt: '橙橙有 ' + cTop + ' 件上衣和 ' + cBot + ' 条下装，1 件上衣配 1 条下装，一共有多少种不同的穿法？',
+        answer: String(ans1),
+        hint: '每件上衣都可以配 ' + cBot + ' 条下装，用乘法：' + cTop + ' × ' + cBot + ' = ' + ans1 + ' 种穿法！'
+      };
+    } else if (tier === 2) {
+      if (randInt(rng, 0, 1) === 0) {
+        var cT2 = randInt(rng, 3, 5);
+        var cB2 = randInt(rng, 3, 5);
+        return {
+          id: 'workshop-6',
+          tag: '搭配中的学问',
+          mode: 'outfit-match',
+          tier: tier,
+          reverse: false,
+          banned: 0,
+          groups: [
+            { label: '上衣', items: OUTFIT_TOPS.slice(0, cT2) },
+            { label: '下装', items: OUTFIT_BOTTOMS.slice(0, cB2) }
+          ],
+          prompt: '小狐狸衣柜有 ' + cT2 + ' 件上衣和 ' + cB2 + ' 条下装，选 1 件上衣和 1 条下装，共有多少种穿法？',
+          answer: String(cT2 * cB2),
+          hint: '有序连线不漏不重：' + cT2 + ' × ' + cB2 + ' = ' + (cT2 * cB2) + ' 种！'
+        };
+      } else {
+        var cH = randInt(rng, 2, 3);
+        var cTm = randInt(rng, 2, 3);
+        var cBm = randInt(rng, 2, 3);
+        var ansM = cH * cTm * cBm;
+        return {
+          id: 'workshop-6',
+          tag: '搭配中的学问',
+          mode: 'outfit-match',
+          tier: tier,
+          reverse: false,
+          banned: 0,
+          groups: [
+            { label: '帽子', items: OUTFIT_HATS.slice(0, cH) },
+            { label: '上衣', items: OUTFIT_TOPS.slice(0, cTm) },
+            { label: '下装', items: OUTFIT_BOTTOMS.slice(0, cBm) }
+          ],
+          prompt: '有 ' + cH + ' 顶帽子、' + cTm + ' 件上衣和 ' + cBm + ' 条下装，各选 1 件，共有多少种不同穿法？',
+          answer: String(ansM),
+          hint: '三类搭配用连乘：' + cH + ' × ' + cTm + ' × ' + cBm + ' = ' + ansM + ' 种！'
+        };
+      }
+    } else {
+      if (randInt(rng, 0, 1) === 0) {
+        var top3 = randInt(rng, 3, 5);
+        var bot3 = randInt(rng, 3, 6);
+        var tot3 = top3 * bot3;
+        return {
+          id: 'workshop-6',
+          tag: '搭配中的学问',
+          mode: 'outfit-match',
+          tier: tier,
+          reverse: true,
+          banned: 0,
+          groups: [
+            { label: '已知上衣', items: OUTFIT_TOPS.slice(0, top3) }
+          ],
+          totalWays: tot3,
+          prompt: '橙橙有 ' + top3 + ' 件不同的上衣，搭配若干条下装，一共能配出 ' + tot3 + ' 种穿法。她有几条下装？',
+          answer: String(bot3),
+          hint: '上衣 × 下装 = 总穿法，反过来算除法：' + tot3 + ' ÷ ' + top3 + ' = ' + bot3 + ' 条！'
+        };
+      } else {
+        var ch3 = randInt(rng, 2, 3);
+        var ct3 = randInt(rng, 2, 3);
+        var cb3 = randInt(rng, 2, 3);
+        var raw3 = ch3 * ct3 * cb3;
+        var ans3 = raw3 - 1;
+        return {
+          id: 'workshop-6',
+          tag: '搭配中的学问',
+          mode: 'outfit-match',
+          tier: tier,
+          reverse: false,
+          banned: 1,
+          groups: [
+            { label: '帽子', items: OUTFIT_HATS.slice(0, ch3) },
+            { label: '上衣', items: OUTFIT_TOPS.slice(0, ct3) },
+            { label: '下装', items: OUTFIT_BOTTOMS.slice(0, cb3) }
+          ],
+          prompt: '有 ' + ch3 + ' 顶帽子、' + ct3 + ' 件上衣、' + cb3 + ' 条下装，但其中 1 种「' + OUTFIT_HATS[0].name + '+' + OUTFIT_TOPS[0].name + '+' + OUTFIT_BOTTOMS[0].name + '」撞色不能穿。一共有多少种合适穿法？',
+          answer: String(ans3),
+          hint: '先算总搭配：' + ch3 + '×' + ct3 + '×' + cb3 + '=' + raw3 + ' 种，再减去不能穿的 1 种，得 ' + ans3 + ' 种！'
+        };
+      }
+    }
+  }
+
+  // 乘除工坊 Boss：工坊总装机
+  function genWorkshopBoss(tier, rng) {
+    rng = rng || Math.random;
+    var p1A = tier === 1 ? randInt(rng, 12, 24) : randInt(rng, 22, 48);
+    var p1B = tier === 1 ? randInt(rng, 3, 4) : randInt(rng, 4, 7);
+    var p1Ans = p1A * p1B;
+
+    var totalM = randInt(rng, 2, 5);
+    var cutDm = randInt(rng, 6, totalM * 10 - 8);
+    var p2Ans = totalM * 10 - cutDm;
+
+    var c1 = randInt(rng, 2, 3);
+    var c2 = randInt(rng, 3, 4);
+    var c3 = tier === 3 ? randInt(rng, 2, 3) : 1;
+    var p3Ans = c1 * c2 * c3;
+    var p3Desc = tier === 3
+      ? (c1 + '种机翼 × ' + c2 + '种颜色 × ' + c3 + '种贴花')
+      : (c1 + '种机翼 × ' + c2 + '种涂色');
+
+    return {
+      id: 'workshop-boss',
+      tag: '工坊总装Boss',
+      mode: 'workshop-boss',
+      tier: tier,
+      p1A: p1A,
+      p1B: p1B,
+      totalM: totalM,
+      cutDm: cutDm,
+      c1: c1,
+      c2: c2,
+      c3: c3,
+      p3Desc: p3Desc,
+      prompt: '松鼠工程师要总装超级飞行器！请按顺序完成 3 项工坊验收任务：',
+      answer: { p1: p1Ans, p2: p2Ans, p3: p3Ans },
+      hint: '① ' + p1A + '×' + p1B + '=' + p1Ans + '；② ' + totalM + '米=' + (totalM * 10) + '分米，减 ' + cutDm + ' 得 ' + p2Ans + ' 分米；③ 搭配方案数 = ' + p3Ans + ' 种！'
+    };
+  }
+
+  // ---------------- 图形城堡（第二版） ----------------
+  // 第1关：角的识别站
+  function genCastle1(tier, rng) {
+    rng = rng || Math.random;
+    if (tier === 1) {
+      if (randInt(rng, 0, 1) === 0) {
+        var shapeKind = pick(rng, ['valid', 'curved', 'gap', 'line']);
+        var isAngle = shapeKind === 'valid';
+        var reasonMap = {
+          valid: '它有 1 个尖尖的顶点和 2 条直直的边，所以是角！',
+          curved: '它有一条弯弯的曲边，不是直直的边，所以不是角！',
+          gap: '两条边没有连到一个顶点上，所以不是角！',
+          line: '这只是一条直线，没有角尖转折，所以不是角！'
+        };
+        return {
+          id: 'castle-1',
+          tag: '认识角',
+          mode: 'angle-judge',
+          subType: 'is-angle',
+          shapeKind: shapeKind,
+          tier: tier,
+          prompt: '仔细观察下图，它是一个角吗？',
+          choices: ['是角', '不是角'],
+          answer: isAngle ? '是角' : '不是角',
+          hint: reasonMap[shapeKind]
+        };
+      } else {
+        var kind = pick(rng, ['acute', 'right', 'obtuse']);
+        var deg = kind === 'right' ? 90 : (kind === 'acute' ? randInt(rng, 35, 62) : randInt(rng, 118, 148));
+        var labelMap = { acute: '锐角', right: '直角', obtuse: '钝角' };
+        return {
+          id: 'castle-1',
+          tag: '认识角',
+          mode: 'angle-judge',
+          subType: 'angle-type',
+          deg: deg,
+          rot: 0,
+          tier: tier,
+          prompt: '这个角是什么角？（可以点“三角板比一比”哦！）',
+          choices: ['锐角', '直角', '钝角'],
+          answer: labelMap[kind],
+          hint: '用三角板直角比一比：比直角小是锐角，正好重合是直角，比直角大是钝角！当前角度是 ' + deg + '°。'
+        };
+      }
+    } else if (tier === 2) {
+      var kind2 = pick(rng, ['acute', 'right', 'obtuse']);
+      var deg2 = kind2 === 'right' ? 90 : (kind2 === 'acute' ? randInt(rng, 32, 65) : randInt(rng, 115, 150));
+      var rot2 = randInt(rng, 0, 35) * 10;
+      var labelMap2 = { acute: '锐角', right: '直角', obtuse: '钝角' };
+      return {
+        id: 'castle-1',
+        tag: '认识角',
+        mode: 'angle-judge',
+        subType: 'angle-type',
+        deg: deg2,
+        rot: rot2,
+        tier: tier,
+        prompt: '角转了个身！快来判别它是什么角？',
+        choices: ['锐角', '直角', '钝角'],
+        answer: labelMap2[kind2],
+        hint: '不管角怎么旋转，大小都不变！点“三角板比一比”就能轻松判断它是' + labelMap2[kind2] + '。'
+      };
+    } else {
+      if (randInt(rng, 0, 1) === 0) {
+        var hour = pick(rng, [1, 2, 3, 4, 5, 7, 8, 9, 10, 11]);
+        var ansC = (hour === 3 || hour === 9) ? '直角' : ((hour === 1 || hour === 2 || hour === 10 || hour === 11) ? '锐角' : '钝角');
+        return {
+          id: 'castle-1',
+          tag: '认识角',
+          mode: 'angle-judge',
+          subType: 'clock-angle',
+          hour: hour,
+          tier: tier,
+          prompt: '钟表上正好 ' + hour + ':00 时，时针和分针形成的较小的角是什么角？',
+          choices: ['锐角', '直角', '钝角'],
+          answer: ansC,
+          hint: '3时和9时正好是直角（隔 3 大格）；1、2、10、11时不到 3 大格是锐角；4、5、7、8时超过 3 大格是钝角！'
+        };
+      } else {
+        var fig = pick(rng, [
+          { figId: 'rect', name: '长方形', ans: '4' },
+          { figId: 'right-trap', name: '直角梯形', ans: '2' },
+          { figId: 'right-tri', name: '直角三角形', ans: '1' },
+          { figId: 'l-shape', name: 'L形城堡砖块', ans: '5' }
+        ]);
+        return {
+          id: 'castle-1',
+          tag: '认识角',
+          mode: 'angle-judge',
+          subType: 'count-right',
+          figId: fig.figId,
+          tier: tier,
+          prompt: '数一数：下面这个「' + fig.name + '」的图形内部一共有几个直角？',
+          choices: uniqueChoices(rng, fig.ans, ['1', '2', '3', '4', '5', '6'], 4),
+          answer: fig.ans,
+          hint: '用小眼睛找图形里直直的、像小方块一样的拐角：' + fig.name + '内部共有 ' + fig.ans + ' 个直角！'
+        };
+      }
+    }
+  }
+
+  // 第2关：图形实验室（长方形与正方形）
+  function genCastle2(tier, rng) {
+    rng = rng || Math.random;
+    if (tier === 1) {
+      if (randInt(rng, 0, 1) === 0) {
+        var isSq = randInt(rng, 0, 1) === 0;
+        if (isSq) {
+          var side = randInt(rng, 5, 16);
+          return {
+            id: 'castle-2',
+            tag: '长方形与正方形',
+            mode: 'shape-lab',
+            kind: 'sq-side',
+            side: side,
+            inputSuffix: '厘米',
+            tier: tier,
+            prompt: '正方形四条边都相等，已知左边长 ' + side + ' 厘米，顶边长多少厘米？',
+            answer: String(side),
+            hint: '正方形的四条边一样长，所以顶边也是 ' + side + ' 厘米！'
+          };
+        } else {
+          var L = randInt(rng, 10, 22);
+          var W = randInt(rng, 5, L - 3);
+          var askLong = randInt(rng, 0, 1) === 0;
+          return {
+            id: 'castle-2',
+            tag: '长方形与正方形',
+            mode: 'shape-lab',
+            kind: 'rect-side',
+            L: L,
+            W: W,
+            askLong: askLong,
+            inputSuffix: '厘米',
+            tier: tier,
+            prompt: '长方形对边相等，' + (askLong ? ('已知底边长 ' + L + ' 厘米，问号顶边长多少厘米？') : ('已知左边宽 ' + W + ' 厘米，问号右边宽多少厘米？')),
+            answer: String(askLong ? L : W),
+            hint: '长方形对边一样长，所以问号边长是 ' + (askLong ? L : W) + ' 厘米！'
+          };
+        }
+      } else {
+        var L2 = randInt(rng, 8, 16);
+        var W2 = randInt(rng, 4, L2 - 2);
+        var perim = (L2 + W2) * 2;
+        return {
+          id: 'castle-2',
+          tag: '长方形与正方形',
+          mode: 'shape-lab',
+          kind: 'rect-perim',
+          L: L2,
+          W: W2,
+          inputSuffix: '厘米',
+          tier: tier,
+          prompt: '给长 ' + L2 + ' 厘米、宽 ' + W2 + ' 厘米的长方形画框围一圈金边，四条边总长是多少厘米？',
+          answer: String(perim),
+          hint: '长方形有 2 条长和 2 条宽：(' + L2 + ' + ' + W2 + ') × 2 = ' + perim + ' 厘米！'
+        };
+      }
+    } else if (tier === 2) {
+      var Wc = randInt(rng, 5, 12);
+      var Lc = Wc + randInt(rng, 2, 10);
+      if (Lc === 2 * Wc) Lc += 1;
+      var remSide = Lc - Wc;
+      var askMode = randInt(rng, 0, 2);
+      if (askMode === 0) {
+        return {
+          id: 'castle-2',
+          tag: '长方形与正方形',
+          mode: 'shape-lab',
+          kind: 'cut-sq',
+          L: Lc,
+          W: Wc,
+          askPart: 'sq',
+          inputSuffix: '厘米',
+          tier: tier,
+          prompt: '从一张长 ' + Lc + ' 厘米、宽 ' + Wc + ' 厘米的长方形彩纸里剪出一个最大的正方形，这个正方形的边长是多少厘米？',
+          answer: String(Wc),
+          hint: '最大正方形的边长等于长方形的宽（短边），所以是 ' + Wc + ' 厘米！'
+        };
+      } else {
+        var askShort = askMode === 1;
+        var sMin = Math.min(Wc, remSide);
+        var sMax = Math.max(Wc, remSide);
+        return {
+          id: 'castle-2',
+          tag: '长方形与正方形',
+          mode: 'shape-lab',
+          kind: 'cut-sq',
+          L: Lc,
+          W: Wc,
+          askPart: askShort ? 'rem-short' : 'rem-long',
+          inputSuffix: '厘米',
+          tier: tier,
+          prompt: '从长 ' + Lc + ' 厘米、宽 ' + Wc + ' 厘米的长方形纸剪出最大正方形后，剩下的小长方形的' + (askShort ? '宽（短边）' : '长（长边）') + '是多少厘米？',
+          answer: String(askShort ? sMin : sMax),
+          hint: '剪掉宽 ' + Wc + ' 厘米的正方形后，剩下一边是 ' + Wc + ' 厘米，另一边是 ' + Lc + '−' + Wc + '=' + remSide + ' 厘米，较' + (askShort ? '短' : '长') + '的边是 ' + (askShort ? sMin : sMax) + ' 厘米！'
+        };
+      }
+    } else {
+      if (randInt(rng, 0, 1) === 0) {
+        var s = randInt(rng, 4, 12);
+        var newL = s * 2;
+        var newPerim = (newL + s) * 2;
+        return {
+          id: 'castle-2',
+          tag: '长方形与正方形',
+          mode: 'shape-lab',
+          kind: 'join-sq',
+          side: s,
+          inputSuffix: '厘米',
+          tier: tier,
+          prompt: '把两个边长都是 ' + s + ' 厘米的正方形并排拼成一个大长方形，大长方形的四条边总长是多少厘米？',
+          answer: String(newPerim),
+          hint: '拼完后大长方形的长是 ' + s + '+' + s + '=' + newL + ' 厘米，宽还是 ' + s + ' 厘米，总边长 (' + newL + '+' + s + ')×2 = ' + newPerim + ' 厘米！'
+        };
+      } else {
+        var sqS = randInt(rng, 5, 18);
+        var wire = sqS * 4;
+        return {
+          id: 'castle-2',
+          tag: '长方形与正方形',
+          mode: 'shape-lab',
+          kind: 'wire-sq',
+          wire: wire,
+          side: sqS,
+          inputSuffix: '厘米',
+          tier: tier,
+          prompt: '用一根长 ' + wire + ' 厘米的铁丝正好围成一个正方形（没有剩余），正方形的边长是多少厘米？',
+          answer: String(sqS),
+          hint: '正方形 4 条边一样长：' + wire + ' ÷ 4 = ' + sqS + ' 厘米！'
+        };
+      }
+    }
+  }
+
+  // 第3关：图形侦探数一数（有序计数）
+  var COUNT_PUZZLES = {
+    1: [
+      { kind: 'rects-2', prompt: '仔细数一数，下图一共有多少个长方形？（记得把拼起来的大长方形也算上哦！）', ans: 3, suffix: '个', hint: '有序数：单个小长方形 2 个 + 2 个拼成的 1 个 = 3 个！' },
+      { kind: 'rects-3', prompt: '仔细数一数，下图一共有多少个长方形？', ans: 6, suffix: '个', hint: '有序数：单格 3 个 + 两格 2 个 + 三格 1 个 = 3+2+1 = 6 个！' },
+      { kind: 'tris-2', prompt: '数一数，下图一共有多少个三角形？', ans: 3, suffix: '个', hint: '有序数：小三角形 2 个 + 拼起来的大三角形 1 个 = 3 个！' },
+      { kind: 'tris-3', prompt: '数一数，下图一共有多少个三角形？', ans: 6, suffix: '个', hint: '有序数：单块 3 个 + 两块合 2 个 + 三块合 1 个 = 6 个！' }
+    ],
+    2: [
+      { kind: 'sq-2x2', prompt: '数一数，这个「田」字格里一共有多少个正方形？', ans: 5, suffix: '个', hint: '有序数：小正方形 4 个 + 最外圈大正方形 1 个 = 5 个！' },
+      { kind: 'rects-4', prompt: '数一数，这排 4 个小格子一共能组成多少个长方形？', ans: 10, suffix: '个', hint: '公式规律：4+3+2+1 = 10 个！' },
+      { kind: 'rays-3', prompt: '从同一个顶点画出 3 条射线，一共能组成多少个角？', ans: 3, suffix: '个', hint: '有序数：小角 2 个 + 大角 1 个 = 2+1 = 3 个！' },
+      { kind: 'rays-4', prompt: '从同一个顶点画出 4 条射线，一共能组成多少个角？', ans: 6, suffix: '个', hint: '有序数：单角 3 个 + 组合角 2 个 + 最大角 1 个 = 3+2+1 = 6 个！' }
+    ],
+    3: [
+      { kind: 'sq-3x2', prompt: '大挑战！下图一共有多少个正方形？', ans: 8, suffix: '个', hint: '按大小数：1×1 小正方形有 6 个 + 2×2 大正方形有 2 个 = 8 个！' },
+      { kind: 'rects-2x2', prompt: '大挑战！这个「田」字格里一共有多少个长方形（正方形也是特殊的长方形）？', ans: 9, suffix: '个', hint: '有序数：1×1 有 4 个，横向 2 格有 2 个，纵向 2 格有 2 个，2×2 大格有 1 个，共 9 个！' },
+      { kind: 'rays-5', prompt: '大挑战！从同一个顶点画出 5 条射线，一共能组成多少个角？', ans: 10, suffix: '个', hint: '规律：4+3+2+1 = 10 个角！' }
+    ]
+  };
+
+  function genCastle3(tier, rng) {
+    rng = rng || Math.random;
+    var p = pick(rng, COUNT_PUZZLES[tier] || COUNT_PUZZLES[1]);
+    return {
+      id: 'castle-3',
+      tag: '图形计数与规律',
+      mode: 'count-shapes',
+      kind: p.kind,
+      inputSuffix: p.suffix,
+      tier: tier,
+      prompt: p.prompt,
+      answer: String(p.ans),
+      hint: p.hint
+    };
+  }
+
+  // 第4关：多角度观察台（我们生活的空间一）
+  var DIR_NAMES = { front: '前面', back: '后面', left: '左面', right: '右面' };
+  var SINGLE_MODELS = [
+    { model: 'cup', name: '带把手的茶杯', hintMap: { front: '把手在右边', back: '把手在左边', left: '把手正对眼睛挡住杯身', right: '把手被杯身挡住看不见' } },
+    { model: 'car', name: '朝左开的小汽车', hintMap: { front: '看到小汽车的左侧车门和朝左的车头', back: '看到车门和朝右的车头', left: '看到正正的车头大灯', right: '看到车尾红灯' } },
+    { model: 'house', name: '右侧有烟囱的小屋', hintMap: { front: '正门在前面，烟囱在屋顶右边', back: '背面没大门，烟囱在屋顶左边', left: '从左面看只有斜屋顶侧墙', right: '从右面看烟囱正好在头顶中间' } },
+    { model: 'duck', name: '朝左游的小鸭子', hintMap: { front: '鸭头朝左，尾巴翘在右边', back: '鸭头朝右，尾巴翘在左边', left: '正对鸭嘴巴', right: '正对圆圆的小尾巴' } }
+  ];
+  var PAIR_MODELS = [
+    { model: 'ball-cube', name: '左球右正方体', hintMap: { front: '左边是圆球，右边是正方体', back: '站到背面左右相反：左正方体右圆球', left: '圆球挡在前面，后面露出高一点的正方体角', right: '正方体在前面挡住了后面的圆球' } },
+    { model: 'cyl-box', name: '左高圆柱右矮方盒', hintMap: { front: '左高圆柱，右矮方盒', back: '站到背面左右相反：左矮方盒右高圆柱', left: '高圆柱在前面完全挡住矮方盒', right: '矮方盒在前面，后面露出高圆柱顶' } },
+    { model: 'kettle-cup', name: '左大茶壶右小茶杯', hintMap: { front: '左大茶壶，右小茶杯', back: '站到背面：左小茶杯右大茶壶', left: '大茶壶在前挡住小茶杯', right: '小茶杯在前，大茶壶露在后面' } }
+  ];
+
+  // 预校验 3~4 块立体积木（严格确保每个结构在当前视角矩阵和 3 个干扰矩阵串互不相同）
+  // 网格坐标：x=左(0)..右(1), y=后(0)..前(1), 值为高度(0/1/2)
+  var BLOCK_SETS = [
+    {
+      id: 'b1',
+      label: 'L型积木组',
+      heights: [[1, 1], [2, 0]], // [后行: 后左,后右], [前行: 前左,前右]
+      ask: 'front',
+      matrix: [[1, 0], [1, 1]], // 从前面看：[上层: 左高2?有, 右高2?无] [底层: 左, 右]
+      wrong: [
+        [[0, 1], [1, 1]],
+        [[1, 1], [1, 1]],
+        [[1, 0], [1, 0]]
+      ]
+    },
+    {
+      id: 'b2',
+      label: '阶梯小塔',
+      heights: [[2, 1], [1, 0]],
+      ask: 'right',
+      matrix: [[1, 0], [1, 1]], // 右面看：左是前(0,1)->1，右是后(1,2)->2
+      wrong: [
+        [[0, 1], [1, 1]],
+        [[1, 1], [1, 1]],
+        [[0, 0], [1, 1]]
+      ]
+    },
+    {
+      id: 'b3',
+      label: '高低双柱',
+      heights: [[0, 2], [1, 0]],
+      ask: 'front',
+      matrix: [[0, 1], [1, 1]],
+      wrong: [
+        [[1, 0], [1, 1]],
+        [[0, 1], [0, 1]],
+        [[1, 1], [1, 1]]
+      ]
+    },
+    {
+      id: 'b4',
+      label: '城堡拐角',
+      heights: [[2, 2], [1, 0]],
+      ask: 'top',
+      matrix: [[1, 1], [1, 0]],
+      wrong: [
+        [[1, 1], [0, 1]],
+        [[1, 0], [1, 1]],
+        [[1, 1], [1, 1]]
+      ]
+    },
+    {
+      id: 'b5',
+      label: '前高后低桥',
+      heights: [[1, 0], [2, 1]],
+      ask: 'front',
+      matrix: [[1, 0], [1, 1]],
+      wrong: [
+        [[0, 1], [1, 1]],
+        [[1, 1], [1, 0]],
+        [[1, 1], [1, 1]]
+      ]
+    },
+    {
+      id: 'b6',
+      label: '对角小墩',
+      heights: [[1, 0], [0, 2]],
+      ask: 'top',
+      matrix: [[1, 0], [0, 1]],
+      wrong: [
+        [[0, 1], [1, 0]],
+        [[1, 1], [0, 1]],
+        [[1, 0], [1, 0]]
+      ]
+    }
+  ];
+
+  // 计算立体积木指定视角的真实 2x2 视图矩阵
+  function computeBlockView(heights, view) {
+    // heights[y][x], y=0(后), y=1(前), x=0(左), x=1(右)
+    if (view === 'top') {
+      return [
+        [heights[0][0] > 0 ? 1 : 0, heights[0][1] > 0 ? 1 : 0],
+        [heights[1][0] > 0 ? 1 : 0, heights[1][1] > 0 ? 1 : 0]
+      ];
+    }
+    var colMax;
+    if (view === 'front') {
+      colMax = [Math.max(heights[0][0], heights[1][0]), Math.max(heights[0][1], heights[1][1])];
+    } else if (view === 'back') {
+      colMax = [Math.max(heights[0][1], heights[1][1]), Math.max(heights[0][0], heights[1][0])];
+    } else if (view === 'left') {
+      colMax = [Math.max(heights[0][0], heights[0][1]), Math.max(heights[1][0], heights[1][1])];
+    } else {
+      colMax = [Math.max(heights[1][0], heights[1][1]), Math.max(heights[0][0], heights[0][1])];
+    }
+    return [
+      [colMax[0] >= 2 ? 1 : 0, colMax[1] >= 2 ? 1 : 0],
+      [colMax[0] >= 1 ? 1 : 0, colMax[1] >= 1 ? 1 : 0]
+    ];
+  }
+
+  function matKey(m) {
+    return m[0].join('') + '/' + m[1].join('');
+  }
+
+  function genCastle4(tier, rng) {
+    rng = rng || Math.random;
+    if (tier === 1) {
+      var m1 = pick(rng, SINGLE_MODELS);
+      var targetDir = pick(rng, ['front', 'back', 'left', 'right']);
+      var opts1 = shuffle(rng, ['front', 'back', 'left', 'right']).map(function (v) {
+        return { key: v, model: m1.model };
+      });
+      return {
+        id: 'castle-4',
+        tag: '观察物体',
+        mode: 'observe-3d',
+        subType: 'single',
+        model: m1.model,
+        view: targetDir,
+        options: opts1,
+        tier: tier,
+        prompt: '小狐狸站在「' + DIR_NAMES[targetDir] + '」观察' + m1.name + '，它看到的是哪一幅图？',
+        answer: targetDir,
+        hint: '想象自己坐到「' + DIR_NAMES[targetDir] + '」去观察：' + m1.hintMap[targetDir] + '！'
+      };
+    } else if (tier === 2) {
+      var m2 = pick(rng, PAIR_MODELS);
+      var dir2 = pick(rng, ['front', 'back', 'left', 'right']);
+      var opts2 = shuffle(rng, ['front', 'back', 'left', 'right']).map(function (v) {
+        return { key: v, model: m2.model };
+      });
+      return {
+        id: 'castle-4',
+        tag: '观察物体',
+        mode: 'observe-3d',
+        subType: 'pair',
+        model: m2.model,
+        view: dir2,
+        options: opts2,
+        tier: tier,
+        prompt: '桌上放着' + m2.name + '，从「' + DIR_NAMES[dir2] + '」看过去是哪一幅画面？',
+        answer: dir2,
+        hint: m2.hintMap[dir2] + '！注意左右和前后遮挡关系哦。'
+      };
+    } else {
+      var b = pick(rng, BLOCK_SETS);
+      var trueMat = computeBlockView(b.heights, b.ask);
+      var trueKey = matKey(trueMat);
+      var seen = {};
+      seen[trueKey] = true;
+      var candidates = [{ key: trueKey, matrix: trueMat }];
+      var poolW = b.wrong.concat([
+        [[1, 1], [1, 0]],
+        [[1, 1], [0, 1]],
+        [[0, 1], [1, 0]],
+        [[1, 0], [0, 1]],
+        [[1, 0], [1, 1]],
+        [[0, 1], [1, 1]]
+      ]);
+      for (var i = 0; i < poolW.length && candidates.length < 4; i++) {
+        var wk = matKey(poolW[i]);
+        if (!seen[wk]) {
+          seen[wk] = true;
+          candidates.push({ key: wk, matrix: poolW[i] });
+        }
+      }
+      var dirCN = b.ask === 'top' ? '上面（俯视图）' : (DIR_NAMES[b.ask] + '（平视图）');
+      return {
+        id: 'castle-4',
+        tag: '观察物体',
+        mode: 'observe-3d',
+        subType: 'blocks',
+        heights: b.heights,
+        view: b.ask,
+        options: shuffle(rng, candidates),
+        tier: tier,
+        prompt: '仔细观察这组「' + b.label + '」，从「' + dirCN + '」看到的平面形状是哪一个？',
+        answer: trueKey,
+        hint: '把眼睛贴到' + dirCN + '去看：有积木叠两层的高格涂亮，没有积木的空位留白！'
+      };
+    }
+  }
+
+  // 第5关：调查与正字表（调查与记录）
+  var SURVEY_THEMES = [
+    { title: '最喜欢的城堡动物', items: [{ name: '小兔', emoji: '🐰' }, { name: '小鹿', emoji: '🦌' }, { name: '小熊', emoji: '🐻' }, { name: '松鼠', emoji: '🐿️' }] },
+    { title: '班会最想吃的水果', items: [{ name: '草莓', emoji: '🍓' }, { name: '西瓜', emoji: '🍉' }, { name: '苹果', emoji: '🍎' }, { name: '葡萄', emoji: '🍇' }] },
+    { title: '最喜欢的兴趣社团', items: [{ name: '画画', emoji: '🎨' }, { name: '唱歌', emoji: '🎵' }, { name: '积木', emoji: '🧱' }, { name: '跳绳', emoji: '🤸' }] }
+  ];
+
+  function genCastle5(tier, rng) {
+    rng = rng || Math.random;
+    var theme = pick(rng, SURVEY_THEMES);
+    // 生成 4 个互不相等的票数，确保冠军唯一
+    var cnts = [];
+    while (cnts.length < 4) {
+      var v = randInt(rng, 4, tier === 1 ? 14 : 18);
+      if (cnts.indexOf(v) < 0) cnts.push(v);
+    }
+    var rows = theme.items.map(function (it, idx) {
+      return { name: it.name, emoji: it.emoji, count: cnts[idx] };
+    });
+    var sorted = rows.slice().sort(function (a, b) { return b.count - a.count; });
+    var total = rows.reduce(function (s, r) { return s + r.count; }, 0);
+
+    if (tier === 1) {
+      if (randInt(rng, 0, 1) === 0) {
+        var tgt = pick(rng, rows);
+        return {
+          id: 'castle-5',
+          tag: '调查与记录',
+          mode: 'tally-chart',
+          subType: 'input',
+          inputSuffix: '票',
+          surveyTitle: theme.title,
+          rows: rows,
+          tier: tier,
+          prompt: '看「正」字统计表：一个完整的「正」字代表 5 票。投给「' + tgt.emoji + tgt.name + '」的有多少票？',
+          answer: String(tgt.count),
+          hint: tgt.name + '有 ' + Math.floor(tgt.count / 5) + ' 个完整的“正”字（' + (Math.floor(tgt.count / 5) * 5) + '票），再加 ' + (tgt.count % 5) + ' 笔，一共 ' + tgt.count + ' 票！'
+        };
+      } else {
+        var askMax = randInt(rng, 0, 1) === 0;
+        var win = askMax ? sorted[0] : sorted[3];
+        return {
+          id: 'castle-5',
+          tag: '调查与记录',
+          mode: 'tally-chart',
+          subType: 'choice',
+          surveyTitle: theme.title,
+          rows: rows,
+          choices: rows.map(function (r) { return r.name; }),
+          tier: tier,
+          prompt: '看「正」字统计表，得票' + (askMax ? '最多' : '最少') + '的是哪一项？',
+          answer: win.name,
+          hint: '数一数每行票数：' + rows.map(function (r) { return r.name + r.count + '票'; }).join('，') + '。所以' + (askMax ? '最多' : '最少') + '的是' + win.name + '！'
+        };
+      }
+    } else if (tier === 2) {
+      if (randInt(rng, 0, 1) === 0) {
+        var diff = sorted[0].count - sorted[3].count;
+        return {
+          id: 'castle-5',
+          tag: '调查与记录',
+          mode: 'tally-chart',
+          subType: 'input',
+          inputSuffix: '票',
+          surveyTitle: theme.title,
+          rows: rows,
+          tier: tier,
+          prompt: '看「正」字统计表：第一名比最后一名多多少票？',
+          answer: String(diff),
+          hint: '第一名是' + sorted[0].name + '（' + sorted[0].count + '票），最后一名是' + sorted[3].name + '（' + sorted[3].count + '票），相差 ' + diff + ' 票！'
+        };
+      } else {
+        return {
+          id: 'castle-5',
+          tag: '调查与记录',
+          mode: 'tally-chart',
+          subType: 'input',
+          inputSuffix: '人',
+          surveyTitle: theme.title,
+          rows: rows,
+          tier: tier,
+          prompt: '每人投 1 票，看「正」字统计表算一算：这次一共调查了多少人？',
+          answer: String(total),
+          hint: '把四项票数相加：' + rows.map(function (r) { return r.count; }).join(' + ') + ' = ' + total + ' 人！'
+        };
+      }
+    } else {
+      if (randInt(rng, 0, 1) === 0) {
+        // 补票推理（严格避免平票）
+        var lead = sorted[0].count - sorted[1].count;
+        var willChange = randInt(rng, 0, 1) === 1;
+        var absent = willChange ? (lead + randInt(rng, 1, 3)) : Math.max(1, lead - 1);
+        if (sorted[1].count + absent === sorted[0].count) absent += 1;
+        var changeAns = (sorted[1].count + absent > sorted[0].count) ? '会改变' : '不会改变';
+        return {
+          id: 'castle-5',
+          tag: '调查与记录',
+          mode: 'tally-chart',
+          subType: 'choice',
+          surveyTitle: theme.title,
+          rows: rows,
+          choices: ['会改变', '不会改变'],
+          tier: tier,
+          prompt: '今天还有 ' + absent + ' 位同学请假没投票。如果他们回来全都投给第二名「' + sorted[1].name + '」，冠军结果会不会改变？',
+          answer: changeAns,
+          hint: '第一名' + sorted[0].name + '有 ' + sorted[0].count + ' 票，第二名' + sorted[1].name + '有 ' + sorted[1].count + ' 票；加上 ' + absent + ' 票变成 ' + (sorted[1].count + absent) + ' 票，所以' + changeAns + '！'
+        };
+      } else {
+        // 已知总人数反推未知项
+        var hideIdx = randInt(rng, 0, 3);
+        var hideRow = rows[hideIdx];
+        var dispRows = rows.map(function (r, idx) {
+          return idx === hideIdx ? { name: r.name, emoji: r.emoji, count: r.count, hidden: true } : r;
+        });
+        return {
+          id: 'castle-5',
+          tag: '调查与记录',
+          mode: 'tally-chart',
+          subType: 'input',
+          inputSuffix: '票',
+          surveyTitle: theme.title,
+          rows: dispRows,
+          tier: tier,
+          prompt: '全班共有 ' + total + ' 人每人投了 1 票，表里「' + hideRow.name + '」被墨水挡住了，它是多少票？',
+          answer: String(hideRow.count),
+          hint: '先算其他 3 项共 ' + (total - hideRow.count) + ' 票，再用总人数 ' + total + ' − ' + (total - hideRow.count) + ' = ' + hideRow.count + ' 票！'
+        };
+      }
+    }
+  }
+
+  // 第6关：城堡图形大混战（概念辨析与综合）
+  var CONCEPT_POOL = {
+    1: [
+      { q: '长方形有几个直角？', a: '4个', wrong: ['2个', '3个', '5个'], hint: '长方形的 4 个角都是方方正正的直角！' },
+      { q: '正方形的四条边有什么特点？', a: '四条边都相等', wrong: ['只有对边相等', '三条边相等', '全都不相等'], hint: '正方形四条边一样长，四个角都是直角！' },
+      { q: '把一个角画在纸上，两条边画得越长，角的大小会？', a: '不变', wrong: ['变大', '变小', '变成直角'], hint: '角的大小只跟两条边张开的大小有关，和边画多长无关！' },
+      { q: '下面哪个角一定比直角小？', a: '锐角', wrong: ['钝角', '平角', '周角'], hint: '锐角比直角小，钝角比直角大！' }
+    ],
+    2: [
+      { q: '用 10 倍放大镜看一个 30° 的锐角，看到的角大小会？', a: '不变', wrong: ['变成300°', '变大一点', '变成钝角'], hint: '放大镜只是放大了边的长度和粗细，两条边张开程度没变，所以角的大小不变！' },
+      { q: '拉动长方形活动木框的斜对角，它变成平行四边形后，四条边的长度？', a: '不变', wrong: ['变长', '变短', '无法确定'], hint: '木棍长度没变，只是角的大小变了！' },
+      { q: '一个正方形剪去 1 个角，剩下的图形最多可能有几个角？', a: '5个', wrong: ['3个', '4个', '6个'], hint: '沿相邻两边各剪掉一个小三角，原 4 个角少 1 多 2，最多有 5 个角！' },
+      { q: '从同一位置观察一个正方体，最多能同时看到它的几个面？', a: '3个', wrong: ['2个', '4个', '6个'], hint: '对着正方体一个顶点看，最多同时看到前面、上面和侧面共 3 个面！' }
+    ],
+    3: [
+      { q: '两个完全一样的直角三角形，可以拼成一个？', a: '长方形', wrong: ['圆形', '五边形', '球体'], hint: '把斜边贴在一起，正好可以拼成一个长方形！' },
+      { q: '钟表上 10:00 时，时针和分针形成的较小角是什么角？', a: '锐角', wrong: ['直角', '钝角', '直线'], hint: '10 时到 12 时只差 2 大格，比 3 大格的直角小，是锐角！' },
+      { q: '把一张长 16 厘米、宽 6 厘米的长方形纸，最多能剪出几个边长 6 厘米的正方形？', a: '2个', wrong: ['1个', '3个', '4个'], hint: '16 里最多有 2 个 6（2×6=12，还剩 4 厘米不够再剪第 3 个）！' },
+      { q: '三角板上最大的角是什么角？', a: '直角', wrong: ['锐角', '钝角', '都不对'], hint: '每把标准三角板都有 1 个直角和 2 个锐角，最大的是直角！' }
+    ]
+  };
+
+  function genCastle6(tier, rng) {
+    rng = rng || Math.random;
+    var item = pick(rng, CONCEPT_POOL[tier] || CONCEPT_POOL[1]);
+    return {
+      id: 'castle-6',
+      tag: '图形空间综合',
+      mode: 'choice',
+      tier: tier,
+      prompt: item.q,
+      choices: shuffle(rng, [item.a].concat(item.wrong)),
+      answer: item.a,
+      hint: item.hint
+    };
+  }
+
+  // 图形城堡 Boss：城堡竣工大典
+  function genCastleBoss(tier, rng) {
+    rng = rng || Math.random;
+    var aKind = pick(rng, ['acute', 'right', 'obtuse']);
+    var deg = aKind === 'right' ? 90 : (aKind === 'acute' ? randInt(rng, 35, 62) : randInt(rng, 118, 148));
+    var rot = tier === 1 ? 0 : randInt(rng, 0, 35) * 10;
+    var aLabel = aKind === 'right' ? '直角' : (aKind === 'acute' ? '锐角' : '钝角');
+
+    var W = randInt(rng, 5, 10);
+    var L = W + randInt(rng, 3, 9);
+    if (L === 2 * W) L += 1;
+    var remShort = Math.min(W, L - W);
+
+    var theme = pick(rng, SURVEY_THEMES);
+    var cnts = [];
+    while (cnts.length < 4) {
+      var v = randInt(rng, 4, 15);
+      if (cnts.indexOf(v) < 0) cnts.push(v);
+    }
+    var rows = theme.items.map(function (it, i) { return { name: it.name, emoji: it.emoji, count: cnts[i] }; });
+    var totalVotes = rows.reduce(function (s, r) { return s + r.count; }, 0);
+
+    return {
+      id: 'castle-boss',
+      tag: '城堡竣工Boss',
+      mode: 'castle-boss',
+      tier: tier,
+      deg: deg,
+      rot: rot,
+      L: L,
+      W: W,
+      rows: rows,
+      prompt: '小龙建筑师正在主持城堡竣工大典！完成 3 项图形验收就能拿徽章：',
+      answer: { angle: aLabel, remShort: remShort, totalVotes: totalVotes },
+      hint: '① 角度是 ' + aLabel + '（' + deg + '°）；② 剪掉 ' + W + 'cm 正方形后，剩 ' + W + 'cm 与 ' + (L - W) + 'cm，较短边 ' + remShort + 'cm；③ 总票数 = ' + totalVotes + ' 票！'
+    };
+  }
+
   // ---------------- 统一路由入口 ----------------
   var GENERATORS = {
     'clock-1': genClock1,
@@ -1005,7 +2288,21 @@
     'market-4': genMarket4,
     'market-5': genMarket5,
     'market-6': genMarket6,
-    'market-boss': genMarketBoss
+    'market-boss': genMarketBoss,
+    'workshop-1': genWorkshop1,
+    'workshop-2': genWorkshop2,
+    'workshop-3': genWorkshop3,
+    'workshop-4': genWorkshop4,
+    'workshop-5': genWorkshop5,
+    'workshop-6': genWorkshop6,
+    'workshop-boss': genWorkshopBoss,
+    'castle-1': genCastle1,
+    'castle-2': genCastle2,
+    'castle-3': genCastle3,
+    'castle-4': genCastle4,
+    'castle-5': genCastle5,
+    'castle-6': genCastle6,
+    'castle-boss': genCastleBoss
   };
 
   function generate(levelId, tier, rng) {
@@ -1028,7 +2325,21 @@
     { id: 'market-4', zone: 'market', num: 4, title: '找零大师', icon: '💰', tag: '找零大师', audio: 'market_4.mp3' },
     { id: 'market-5', zone: 'market', num: 5, title: '小熊购物', icon: '🧮', tag: '混合运算', audio: 'market_5.mp3' },
     { id: 'market-6', zone: 'market', num: 6, title: '里程与节余', icon: '🚚', tag: '大数加减', audio: 'market_6.mp3' },
-    { id: 'market-boss', zone: 'market', num: 7, title: '集市大采购', icon: '🐻', tag: '集市大采购Boss', audio: 'market_boss.mp3', boss: true }
+    { id: 'market-boss', zone: 'market', num: 7, title: '集市大采购', icon: '🐻', tag: '集市大采购Boss', audio: 'market_boss.mp3', boss: true },
+    { id: 'workshop-1', zone: 'workshop', num: 1, title: '整十整百闪电算', icon: '⚡', tag: '整十整百乘除', audio: 'workshop_1.mp3' },
+    { id: 'workshop-2', zone: 'workshop', num: 2, title: '点子图拆分器', icon: '🧩', tag: '两位数乘一位数', audio: 'workshop_2.mp3' },
+    { id: 'workshop-3', zone: 'workshop', num: 3, title: '糖果分装机', icon: '🍬', tag: '两位数除以一位数', audio: 'workshop_3.mp3' },
+    { id: 'workshop-4', zone: 'workshop', num: 4, title: '长度测量尺', icon: '📏', tag: '长度单位与换算', audio: 'workshop_4.mp3' },
+    { id: 'workshop-5', zone: 'workshop', num: 5, title: '乘除应用大挑战', icon: '🚀', tag: '乘除综合应用', audio: 'workshop_5.mp3' },
+    { id: 'workshop-6', zone: 'workshop', num: 6, title: '穿搭搭配大师', icon: '🎀', tag: '搭配中的学问', audio: 'workshop_6.mp3' },
+    { id: 'workshop-boss', zone: 'workshop', num: 7, title: '工坊总装机', icon: '🐿️', tag: '工坊总装Boss', audio: 'workshop_boss.mp3', boss: true },
+    { id: 'castle-1', zone: 'castle', num: 1, title: '角的识别站', icon: '📐', tag: '认识角', audio: 'castle_1.mp3' },
+    { id: 'castle-2', zone: 'castle', num: 2, title: '图形实验室', icon: '🧱', tag: '长方形与正方形', audio: 'castle_2.mp3' },
+    { id: 'castle-3', zone: 'castle', num: 3, title: '图形侦探数一数', icon: '🔎', tag: '图形计数与规律', audio: 'castle_3.mp3' },
+    { id: 'castle-4', zone: 'castle', num: 4, title: '多角度观察台', icon: '👀', tag: '观察物体', audio: 'castle_4.mp3' },
+    { id: 'castle-5', zone: 'castle', num: 5, title: '调查与正字表', icon: '📊', tag: '调查与记录', audio: 'castle_5.mp3' },
+    { id: 'castle-6', zone: 'castle', num: 6, title: '城堡图形大混战', icon: '🛡️', tag: '图形空间综合', audio: 'castle_6.mp3' },
+    { id: 'castle-boss', zone: 'castle', num: 7, title: '城堡竣工大典', icon: '🐲', tag: '城堡竣工Boss', audio: 'castle_boss.mp3', boss: true }
   ];
 
   // 最小面额凑零辅助校验（给测试和提示用）
@@ -1059,7 +2370,8 @@
     monthBucket: monthBucket,
     format12Hour: format12Hour,
     format24Hour: format24Hour,
-    decomposeChange: decomposeChange
+    decomposeChange: decomposeChange,
+    computeBlockView: computeBlockView
   };
 
   if (typeof module !== 'undefined' && module.exports) {

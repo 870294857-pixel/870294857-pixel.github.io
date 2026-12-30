@@ -61,7 +61,7 @@
 
   function cleanTextForSpeech(txt) {
     return String(txt || '')
-      .replace(/[🍎🍓🍑🍌🍊🍇🍉🥛🧁✏️📓🧸📅🔍🔄🕰️⏱️📆🦉🏷️⚖️🐷💰🧮🚚🐻☀️🌙〇]/g, '')
+      .replace(/[🍎🍓🍑🍌🍊🍇🍉🥛🧁✏️📓🧸📅🔍🔄🕰️⏱️📆🦉🏷️⚖️🐷💰🧮🚚🐻☀️🌙〇⚡🧩🍬📏🚀🎀🐿️📐🧱🔎👀📊🛡️🐲]/g, '')
       .replace(/×/g, '乘以')
       .replace(/÷/g, '除以')
       .replace(/−/g, '减')

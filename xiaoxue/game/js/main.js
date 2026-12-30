@@ -21,8 +21,37 @@
     { id: 's9', emoji: '🐻', name: '集市之星', desc: '击败集市 Boss' },
     { id: 's10', emoji: '🔥', name: '冲刺小火苗', desc: '完成 1 次期末冲刺' },
     { id: 's11', emoji: '🌟', name: '十星闪耀', desc: '累计获得 10 颗星星' },
-    { id: 's12', emoji: '👑', name: '数学小状元', desc: '累计获得 24 颗星星' }
+    { id: 's12', emoji: '👑', name: '数学小状元', desc: '累计获得 24 颗星星' },
+    { id: 's13', emoji: '⚙️', name: '工坊小学徒', desc: '通关乘除工坊任意 1 关' },
+    { id: 's14', emoji: '🧩', name: '拆分小能手', desc: '点子图拆分器拿 2★ 以上' },
+    { id: 's15', emoji: '🐿️', name: '松鼠工程徽章', desc: '击败乘除工坊 Boss' },
+    { id: 's16', emoji: '📐', name: '直角小卫士', desc: '通关角的识别站' },
+    { id: 's17', emoji: '👀', name: '火眼观察家', desc: '通关多角度观察台' },
+    { id: 's18', emoji: '🐲', name: '城堡建筑徽章', desc: '击败图形城堡 Boss' }
   ];
+
+  var ZONE_META = {
+    clock: {
+      title: '🕰️ 钟楼小镇',
+      desc: '北师大版 · 综合实践「探索年月日的秘密」｜先过 4 关解锁猫头鹰 Boss',
+      bossSprite: 'boss_owl'
+    },
+    market: {
+      title: '🛒 热闹集市',
+      desc: '北师大版 · 第七单元「认识小数」+ 第三单元「大数加减」+ 第一单元「混合运算」｜先过 4 关解锁小熊 Boss',
+      bossSprite: 'boss_bear'
+    },
+    workshop: {
+      title: '⚙️ 乘除工坊',
+      desc: '北师大版 · 第六单元「乘除法的应用」+ 第二单元「测量（二）」+ 搭配中的学问｜先过 4 关解锁松鼠 Boss',
+      bossSprite: 'boss_squirrel'
+    },
+    castle: {
+      title: '🏰 图形城堡',
+      desc: '北师大版 · 第五单元「认识图形」+ 第四单元「我们生活的空间」+ 第八单元「调查与记录」｜先过 4 关解锁小龙 Boss',
+      bossSprite: 'boss_dragon'
+    }
+  };
 
   var PRAISE_CLIPS = ['praise_1.mp3', 'praise_2.mp3', 'praise_3.mp3', 'praise_4.mp3', 'praise_5.mp3'];
   var ENCOURAGE_CLIPS = ['encourage_1.mp3', 'encourage_2.mp3', 'encourage_3.mp3'];
@@ -154,6 +183,12 @@
     unlock('s10', state.streakDates.length >= 1);
     unlock('s11', ts >= 10);
     unlock('s12', ts >= 24);
+    unlock('s13', ['workshop-1', 'workshop-2', 'workshop-3', 'workshop-4', 'workshop-5', 'workshop-6'].some(function (k) { return (st[k] || 0) >= 1; }));
+    unlock('s14', (st['workshop-2'] || 0) >= 2);
+    unlock('s15', (st['workshop-boss'] || 0) >= 1);
+    unlock('s16', (st['castle-1'] || 0) >= 1);
+    unlock('s17', (st['castle-4'] || 0) >= 1);
+    unlock('s18', (st['castle-boss'] || 0) >= 1);
     if (newly.length) persist();
     return newly;
   }
@@ -172,6 +207,8 @@
     if (hash === 'map') return renderMap();
     if (hash === 'clock') return renderZone('clock');
     if (hash === 'market') return renderZone('market');
+    if (hash === 'workshop') return renderZone('workshop');
+    if (hash === 'castle') return renderZone('castle');
     if (hash === 'sprint') return renderSprint();
     if (hash === 'stickers') return renderStickers();
     if (hash === 'parent') return renderParentGate();
@@ -196,9 +233,9 @@
     var c = document.createElement('div');
     c.className = 'home-content';
     c.innerHTML = ''
-      + '<div class="home-badge">✨ 卡通萌系闯关 · 离线畅玩 ✨</div>'
+      + '<div class="home-badge">✨ 第二版 · 四大奇境 28 关 · 离线畅玩 ✨</div>'
       + '<h1 class="home-title">数学奇境大冒险</h1>'
-      + '<div class="home-sub">和小狐狸橙橙一起修好钟楼小镇、经营热闹集市！</div>';
+      + '<div class="home-sub">和小狐狸橙橙探索四大数学奇境，玩转三年级上册全书考点！</div>';
 
     var actions = document.createElement('div');
     actions.className = 'home-actions';
@@ -251,14 +288,11 @@
     s.appendChild(UI.createTopbar({ backHash: '#home', backLabel: '← 首页', title: '奇境世界地图 · 累计 ' + totalStars() + '★' }));
 
     var nodes = [
-      { cls: 'clock', x: '30%', y: '50%', icon: '🕰️', label: '钟楼小镇（年月日）', stars: zoneStars('clock') + '/21 ★', hash: '#clock', clip: 'zone_clock.mp3' },
-      { cls: 'market', x: '70%', y: '50%', icon: '🛒', label: '热闹集市（小数·加减·混合）', stars: zoneStars('market') + '/21 ★', hash: '#market', clip: 'zone_market.mp3' },
-      { cls: 'sprint', x: '50%', y: '28%', icon: '🔥', label: '每日冲刺10题', stars: '已打卡 ' + state.streakDates.length + ' 天', hash: '#sprint' },
-      { cls: 'locked', x: '16%', y: '24%', icon: '☁️', label: '工匠村 · 敬请期待' },
-      { cls: 'locked', x: '84%', y: '24%', icon: '☁️', label: '牧场乐园 · 敬请期待' },
-      { cls: 'locked', x: '20%', y: '78%', icon: '☁️', label: '图形城堡 · 敬请期待' },
-      { cls: 'locked', x: '50%', y: '80%', icon: '☁️', label: '乘除工坊 · 敬请期待' },
-      { cls: 'locked', x: '80%', y: '78%', icon: '☁️', label: '调查岛 · 敬请期待' }
+      { cls: 'clock', x: '24%', y: '34%', icon: '🕰️', label: '钟楼小镇（年月日）', stars: zoneStars('clock') + '/21 ★', hash: '#clock', clip: 'zone_clock.mp3' },
+      { cls: 'market', x: '76%', y: '34%', icon: '🛒', label: '热闹集市（小数·加减·混合）', stars: zoneStars('market') + '/21 ★', hash: '#market', clip: 'zone_market.mp3' },
+      { cls: 'workshop', x: '24%', y: '68%', icon: '⚙️', label: '乘除工坊（乘除·测量·搭配）', stars: zoneStars('workshop') + '/21 ★', hash: '#workshop', clip: 'zone_workshop.mp3' },
+      { cls: 'castle', x: '76%', y: '68%', icon: '🏰', label: '图形城堡（图形·观察·统计）', stars: zoneStars('castle') + '/21 ★', hash: '#castle', clip: 'zone_castle.mp3' },
+      { cls: 'sprint', x: '50%', y: '50%', icon: '🔥', label: '每日冲刺10题', stars: '已打卡 ' + state.streakDates.length + ' 天', hash: '#sprint' }
     ];
 
     nodes.forEach(function (n) {
@@ -274,14 +308,12 @@
         if (n.hash) {
           if (n.clip) MQ.audio.playClip(n.clip);
           location.hash = n.hash;
-        } else {
-          UI.toast('这个云朵小岛将在第二版解锁哦～');
         }
       };
       s.appendChild(el);
     });
 
-    UI.renderMascotBar(s, 'idle', '点左边的钟楼小镇，或者右边的热闹集市，开始今天的冒险吧！');
+    UI.renderMascotBar(s, 'idle', '四个奇境都开放啦！想去钟楼、集市、乘除工坊，还是图形城堡冒险呢？');
     clearAndMount(s);
   }
 
@@ -291,11 +323,9 @@
     s.className = 'screen';
     UI.appendBg(s, zone);
 
-    var isClock = zone === 'clock';
-    var title = isClock ? '🕰️ 钟楼小镇' : '🛒 热闹集市';
-    var desc = isClock
-      ? '北师大版 · 综合实践「探索年月日的秘密」｜先过 4 关解锁猫头鹰 Boss'
-      : '北师大版 · 第七单元「认识小数」+ 第三单元「大数加减」+ 第一单元「混合运算」｜先过 4 关解锁小熊 Boss';
+    var zm = ZONE_META[zone] || ZONE_META.clock;
+    var title = zm.title;
+    var desc = zm.desc;
 
     s.appendChild(UI.createTopbar({ backHash: '#map', backLabel: '← 地图', title: title }));
 
@@ -314,7 +344,7 @@
       card.className = 'level-card' + (l.boss ? ' boss' : '') + (locked ? ' locked' : '');
       var st = state.stars[l.id] || 0;
       if (l.boss) {
-        var bossWrap = UI.createSprite(isClock ? 'boss_owl' : 'boss_bear', '');
+        var bossWrap = UI.createSprite(zm.bossSprite, '');
         bossWrap.style.cssText = 'width:110px;height:110px;flex-shrink:0;';
         card.appendChild(bossWrap);
         var info = document.createElement('div');
@@ -426,6 +456,8 @@
       var handled = false;
       if (MQ.clock && MQ.clock.renderSpecial) handled = MQ.clock.renderSpecial(body, currentQ, ctx);
       if (!handled && MQ.market && MQ.market.renderSpecial) handled = MQ.market.renderSpecial(body, currentQ, ctx);
+      if (!handled && MQ.workshop && MQ.workshop.renderSpecial) handled = MQ.workshop.renderSpecial(body, currentQ, ctx);
+      if (!handled && MQ.castle && MQ.castle.renderSpecial) handled = MQ.castle.renderSpecial(body, currentQ, ctx);
       if (!handled) {
         if (currentQ.mode === 'choice') renderChoiceBody(body, currentQ, ctx);
         else renderInputBody(body, currentQ, ctx);
@@ -591,18 +623,41 @@
       calHtml += '<div class="cal-cell' + (done ? ' done' : '') + (i === state.streakDates.length + 1 ? ' today' : '') + '">D' + i + '</div>';
     }
 
+    var selectedZone = 'all';
+    var filterDefs = [
+      { key: 'all', label: '全部4区混合' },
+      { key: 'clock', label: '🕰️ 钟楼小镇' },
+      { key: 'market', label: '🛒 热闹集市' },
+      { key: 'workshop', label: '⚙️ 乘除工坊' },
+      { key: 'castle', label: '🏰 图形城堡' }
+    ];
+    var filterHtml = filterDefs.map(function (f) {
+      return '<button type="button" class="sprint-filter-btn' + (f.key === 'all' ? ' active' : '') + '" data-z="' + f.key + '">' + f.label + '</button>';
+    }).join('');
+
     wrap.innerHTML = ''
       + '<div class="dash-card" style="display:flex;align-items:center;justify-content:space-between;gap:20px;">'
       + '<div><h2 style="margin:0 0 6px;font-size:30px;">⏰ 距期末考试还有 <span style="color:#e86b9d;">' + daysToExam() + '</span> 天</h2>'
-      + '<p style="margin:0;color:#7a5c46;font-weight:700;">每天 10 道混合特训（钟楼小镇 + 热闹集市），自动多练你的薄弱知识点！</p></div>'
-      + '<button class="btn btn-peach btn-lg" id="btn-start-sprint">立即开始今日 10 题 🚀</button></div>'
+      + '<p style="margin:0 0 10px;color:#7a5c46;font-weight:700;">每天 10 道特训题，可自由切换练习范围，自动多练薄弱知识点！</p>'
+      + '<div class="sprint-filters">' + filterHtml + '</div></div>'
+      + '<button class="btn btn-peach btn-lg" id="btn-start-sprint" style="flex-shrink:0;">立即开始今日 10 题 🚀</button></div>'
       + '<div class="dash-card"><h3 style="margin:0 0 8px;">📅 20 天打卡进度（已打卡 ' + state.streakDates.length + ' 天）</h3>'
       + '<div class="cal-grid">' + calHtml + '</div></div>';
 
     s.appendChild(wrap);
+    wrap.querySelectorAll('.sprint-filter-btn').forEach(function (btn) {
+      btn.onclick = function () {
+        MQ.audio.sfxClick();
+        selectedZone = btn.dataset.z;
+        wrap.querySelectorAll('.sprint-filter-btn').forEach(function (x) { x.classList.remove('active'); });
+        btn.classList.add('active');
+      };
+    });
     wrap.querySelector('#btn-start-sprint').onclick = function () {
       MQ.audio.sfxClick();
-      var pool = G.LEVEL_LIST.filter(function (l) { return !l.boss; });
+      var pool = G.LEVEL_LIST.filter(function (l) {
+        return !l.boss && (selectedZone === 'all' || l.zone === selectedZone);
+      });
       // 加权：正确率低于 75% 的知识点权重翻倍
       var weighted = [];
       pool.forEach(function (l) {
@@ -720,7 +775,7 @@
 
     wrap.innerHTML = ''
       + '<div class="dash-grid-2">'
-      + '<div class="dash-card"><h3 style="margin:0 0 10px;">📊 知识点掌握度</h3>' + barsHtml + '</div>'
+      + '<div class="dash-card"><h3 style="margin:0 0 10px;">📊 知识点掌握度</h3><div class="bars-scroll">' + barsHtml + '</div></div>'
       + '<div class="dash-card"><h3 style="margin:0 0 10px;">⚙️ 学习设置</h3>'
       + '<div style="display:flex;flex-direction:column;gap:12px;font-weight:800;">'
       + '<label>单次时长提醒上限（分钟）：<input id="set-limit" type="number" min="5" max="60" value="' + (state.settings.limitMin || 20) + '" style="width:72px;padding:6px;border-radius:10px;border:2px solid #e2cfad;font-size:16px;"></label>'
