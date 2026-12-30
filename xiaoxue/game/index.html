@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>数学奇境大冒险 · 三年级上册</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="rotate-tip" class="rotate-tip">
+    <div class="rotate-card">
+      <div class="rotate-icon">📱🔄</div>
+      <h2>横过来玩更舒服哦！</h2>
+      <p>橙橙小狐狸正在宽屏奇境等你出发～</p>
+      <button id="btn-force-portrait" class="btn btn-mint">我知道了，先继续看</button>
+    </div>
+  </div>
+
+  <div id="viewport">
+    <div id="stage">
+      <!-- 动态视图容器 -->
+      <div id="screen-root"></div>
+
+      <!-- 彩带特效层 -->
+      <div id="confetti-layer"></div>
+
+      <!-- 全局弹窗层（休息提醒 / 算术门 / 结算 / 提示） -->
+      <div id="modal-layer" class="modal-layer hidden"></div>
+
+      <!-- 顶部轻量 Toast -->
+      <div id="toast" class="toast hidden"></div>
+    </div>
+  </div>
+
+  <script src="js/generators.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/clock.js"></script>
+  <script src="js/market.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
